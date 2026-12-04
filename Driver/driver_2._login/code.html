@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TransitPulse Driver — Login</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#0F2D6B',
+        'action-blue': '#1D4ED8',
+        'brand-teal': '#0D9488',
+        'status-active': '#16A34A',
+        'status-delayed': '#F59E0B',
+        'status-offline': '#DC2626',
+        'status-error': '#DC2626',
+        'route-1': '#2563EB',
+        'route-2': '#7C3AED',
+        'route-4': '#EA580C',
+        'route-4-badge': '#C2410C',
+        'route-5': '#0D9488',
+        'route-5-badge': '#0F766E',
+        'light-primary': '#0F2D6B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#0F2D6B',
+        'light-secondary': '#0D9488',
+        'light-on-secondary': '#1D1D1D',
+        'light-secondary-container': '#CCFBF1',
+        'light-on-secondary-container': '#115E59',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-active': '#15803D',
+        'light-on-active': '#FFFFFF',
+        'light-active-container': '#DCFCE7',
+        'light-on-active-container': '#14532D',
+        'light-delayed': '#B45309',
+        'light-on-delayed': '#FFFFFF',
+        'light-delayed-container': '#FEF3C7',
+        'light-on-delayed-container': '#78350F',
+        'light-offline': '#DC2626',
+        'light-on-offline': '#FFFFFF',
+        'light-offline-container': '#FEE2E2',
+        'light-on-offline-container': '#991B1B',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#1E3A8A',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#5EEAD4',
+        'dark-on-secondary': '#134E4A',
+        'dark-secondary-container': '#0F766E',
+        'dark-on-secondary-container': '#CCFBF1',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0F172A',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#090E1A',
+        'dark-surface-container-low': '#131C31',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#273549',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#F1F5F9',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-active': '#4ADE80',
+        'dark-on-active': '#052E16',
+        'dark-active-container': '#14532D',
+        'dark-on-active-container': '#DCFCE7',
+        'dark-delayed': '#FBBF24',
+        'dark-on-delayed': '#451A03',
+        'dark-delayed-container': '#78350F',
+        'dark-on-delayed-container': '#FEF3C7',
+        'dark-offline': '#9CA3AF',
+        'dark-on-offline': '#111827',
+        'dark-offline-container': '#374151',
+        'dark-on-offline-container': '#F3F4F6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'eta': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'eta-lg': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'eta-md': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <main class="w-full max-w-[390px] min-h-[884px] mx-auto bg-light-surface flex flex-col justify-between px-gutter-xl py-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Brand + Connectivity -->
+    <header class="flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDHh8mZRIGG5F5nXDjH-lOVLhwiokRLD2wIzUNR98koUHoTMMUmM5r-xv86L_ynhlkudFnFo0wTc3d-lXTJ4BPl3lRk5l1YXl7WiODYc_i_BI-3iBNzftzJgRbgii58UmiaXKhbMcZslQuBswQJXwahX-snZw02dDarvqUen60kTOtHETBnzQdqtVOu3ZYuHHit2EtelRytNfoUffqBmi0BF8GpwmHdAx1kWY2h9WKJC_-MtRrAPwAsybU" alt="TransitPulse logo" class="w-12 h-9 object-contain rounded-sm shrink-0">
+        <div class="flex flex-col">
+          <span class="font-title text-title-md text-light-primary" data-design-text-token="title-md">TransitPulse</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Driver Portal</span>
+        </div>
+      </div>
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-active-container text-light-on-active-container">
+        <span class="w-2 h-2 rounded-full bg-status-active" aria-hidden="true"></span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Online</span>
+      </div>
+    </header>
+
+    <!-- Login Form -->
+    <section class="flex flex-col gap-gutter-lg my-auto py-6">
+      <div class="flex flex-col gap-1">
+        <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Driver Sign In</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Use the Driver ID and Bus ID issued by your transport depot.</p>
+      </div>
+
+      <form onsubmit="return false;" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1.5">
+          <label for="driver-id" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Driver ID</label>
+          <input id="driver-id" type="text" value="DRV-4082" placeholder="e.g. DRV-4082" class="w-full min-h-[52px] px-4 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-lg text-light-on-surface focus:border-light-primary focus:ring-0">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="bus-id" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Bus ID</label>
+          <input id="bus-id" type="text" value="BUS-101" placeholder="e.g. BUS-101" class="w-full min-h-[52px] px-4 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-lg text-light-on-surface focus:border-light-primary focus:ring-0">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="driver-password" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Password</label>
+          <div class="relative flex items-center">
+            <input id="driver-password" type="password" value="••••••••" class="w-full min-h-[52px] pl-4 pr-12 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-lg text-light-on-surface focus:border-light-primary focus:ring-0">
+            <button type="button" id="toggle-pw" aria-label="Show password" class="absolute right-1 w-12 h-12 flex items-center justify-center text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Error State Example -->
+        <div role="alert" class="p-3 rounded-md bg-light-error-container border border-light-error flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[18px] text-light-error shrink-0" aria-hidden="true">error</span>
+          <span class="font-label text-label-sm text-light-on-error-container" data-design-text-token="label-sm">Invalid Driver ID, Bus ID, or password. Contact depot supervisor.</span>
+        </div>
+
+        <button type="submit" class="w-full min-h-[52px] px-5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm mt-1" data-design-text-token="label-lg">Sign In</button>
+      </form>
+    </section>
+
+    <!-- Operator-managed footer note -->
+    <footer class="p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-start gap-2.5">
+      <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0 mt-0.5" aria-hidden="true">admin_panel_settings</span>
+      <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Accounts are managed by your transport operator. Self-registration is disabled.</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('toggle-pw');
+      var input = document.getElementById('driver-password');
+      if (btn && input) {
+        btn.addEventListener('click', function () {
+          var isPw = input.type === 'password';
+          input.type = isPw ? 'text' : 'password';
+          btn.setAttribute('aria-label', isPw ? 'Hide password' : 'Show password');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

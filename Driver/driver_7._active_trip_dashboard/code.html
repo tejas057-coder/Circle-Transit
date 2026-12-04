@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TransitPulse Driver — Active Trip Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#0F2D6B',
+        'action-blue': '#1D4ED8',
+        'brand-teal': '#0D9488',
+        'status-active': '#16A34A',
+        'status-delayed': '#F59E0B',
+        'status-offline': '#DC2626',
+        'status-error': '#DC2626',
+        'route-1': '#2563EB',
+        'route-2': '#7C3AED',
+        'route-4': '#EA580C',
+        'route-4-badge': '#C2410C',
+        'route-5': '#0D9488',
+        'route-5-badge': '#0F766E',
+        'light-primary': '#0F2D6B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#0F2D6B',
+        'light-secondary': '#0D9488',
+        'light-on-secondary': '#1D1D1D',
+        'light-secondary-container': '#CCFBF1',
+        'light-on-secondary-container': '#115E59',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-active': '#15803D',
+        'light-on-active': '#FFFFFF',
+        'light-active-container': '#DCFCE7',
+        'light-on-active-container': '#14532D',
+        'light-delayed': '#B45309',
+        'light-on-delayed': '#FFFFFF',
+        'light-delayed-container': '#FEF3C7',
+        'light-on-delayed-container': '#78350F',
+        'light-offline': '#DC2626',
+        'light-on-offline': '#FFFFFF',
+        'light-offline-container': '#FEE2E2',
+        'light-on-offline-container': '#991B1B',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#1E3A8A',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#5EEAD4',
+        'dark-on-secondary': '#134E4A',
+        'dark-secondary-container': '#0F766E',
+        'dark-on-secondary-container': '#CCFBF1',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0F172A',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#090E1A',
+        'dark-surface-container-low': '#131C31',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#273549',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#F1F5F9',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-active': '#4ADE80',
+        'dark-on-active': '#052E16',
+        'dark-active-container': '#14532D',
+        'dark-on-active-container': '#DCFCE7',
+        'dark-delayed': '#FBBF24',
+        'dark-on-delayed': '#451A03',
+        'dark-delayed-container': '#78350F',
+        'dark-on-delayed-container': '#FEF3C7',
+        'dark-offline': '#9CA3AF',
+        'dark-on-offline': '#111827',
+        'dark-offline-container': '#374151',
+        'dark-on-offline-container': '#F3F4F6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'eta': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'eta-lg': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'eta-md': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="w-full max-w-[390px] min-h-[884px] mx-auto bg-light-surface flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="flex flex-col gap-4 px-4 pt-4 pb-4">
+
+      <!-- Prominent Trip Active Header -->
+      <header class="flex items-center justify-between gap-2 min-h-[40px]">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-light-active text-light-on-active shadow-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-light-on-active" aria-hidden="true"></span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">TRIP ACTIVE</span>
+        </div>
+        <div class="flex items-center gap-2 tabular-nums">
+          <span class="inline-flex items-center shrink-0 px-2.5 py-1 rounded-sm bg-route-1 text-light-on-primary font-label text-label-sm" data-design-text-token="label-sm">R1 • NMC-104</span>
+          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">00:18:42</span>
+        </div>
+      </header>
+
+      <!-- Glanceable Next Stop Banner -->
+      <section aria-label="Next stop" class="p-4 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-between gap-3 shadow-sm">
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-sm opacity-90" data-design-text-token="label-sm">NEXT STOP • STOP 13 OF 17</span>
+          <h1 class="font-headline text-headline-lg truncate" data-design-text-token="headline-lg">Kasturchand Park</h1>
+          <span class="font-label text-label-sm opacity-90 tabular-nums truncate" data-design-text-token="label-sm">Koradi Naka → Morris College T-Pt</span>
+        </div>
+        <div class="flex flex-col items-end shrink-0 tabular-nums">
+          <span class="font-eta text-eta-lg leading-none" data-design-text-token="eta-lg">450</span>
+          <span class="font-label text-label-sm opacity-90" data-design-text-token="label-sm">meters</span>
+        </div>
+      </section>
+
+      <!-- Nagpur Active Trip Map -->
+      <section aria-label="Active trip map" class="relative h-44 rounded-lg overflow-hidden border border-light-outline-variant">
+        <svg viewBox="0 0 358 176" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="358" height="176" fill="#F4F6F9"></rect>
+          <rect x="14" y="14" width="88" height="62" rx="4" fill="#EAEEF3"></rect>
+          <rect x="122" y="14" width="110" height="62" rx="4" fill="#DCFCE7"></rect>
+          <rect x="254" y="14" width="90" height="62" rx="4" fill="#EAEEF3"></rect>
+          <rect x="14" y="100" width="88" height="62" rx="4" fill="#EAEEF3"></rect>
+          <rect x="122" y="100" width="110" height="62" rx="4" fill="#EAEEF3"></rect>
+          <rect x="254" y="100" width="90" height="62" rx="4" fill="#EAEEF3"></rect>
+          <path d="M0 44 H358 M64 0 V176 M178 0 V176 M298 0 V176" stroke="#FFFFFF" stroke-width="4"></path>
+          <path d="M0 88 H358 M112 0 V176 M244 0 V176" stroke="#CBD5E1" stroke-width="12"></path>
+          <path d="M0 88 H358 M112 0 V176 M244 0 V176" stroke="#FFFFFF" stroke-width="9.5"></path>
+          <circle cx="112" cy="88" r="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"></circle>
+          <text x="134" y="50" fill="#15803D" font-family="Inter, sans-serif" font-size="8.5" font-weight="600">Kasturchand Park</text>
+          <text x="142" y="91" fill="#64748B" font-family="Inter, sans-serif" font-size="8.5" font-weight="600">Kamptee Rd</text>
+          <path d="M 24 132 Q 84 88, 112 88 L 244 88 Q 290 88, 334 44" fill="none" stroke="#0F2D6B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M 24 132 Q 84 88, 112 88 L 244 88 Q 290 88, 334 44" fill="none" stroke="#2563EB" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="180" cy="88" r="14" fill="#15803D" opacity="0.2"></circle>
+          <circle cx="180" cy="88" r="7.5" fill="#15803D" stroke="#FFFFFF" stroke-width="2.5"></circle>
+          <circle cx="268" cy="76" r="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="3"></circle>
+        </svg>
+        <div class="absolute right-3 bottom-3 px-2.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant shadow-sm tabular-nums">
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Synced 10:48 AM</span>
+        </div>
+      </section>
+
+      <!-- Trip Progress Bar -->
+      <div class="w-full h-2.5 rounded-full bg-light-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="76" aria-valuemin="0" aria-valuemax="100">
+        <div class="h-full w-3/4 rounded-full bg-route-1"></div>
+      </div>
+
+      <!-- Minimal 3-Pill Auto-Telemetry Strip -->
+      <section aria-label="Auto telemetry" class="grid grid-cols-3 gap-2">
+        <a href="../driver-gps-status/GpsTrackingStatus.html" class="px-2 py-2.5 rounded-md bg-light-active-container text-light-on-active-container flex items-center justify-center gap-1">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">gps_fixed</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">GPS: Good</span>
+        </a>
+        <a href="../driver-offline-gps/OfflineGpsTracking.html" class="px-2 py-2.5 rounded-md bg-light-active-container text-light-on-active-container flex items-center justify-center gap-1">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">wifi</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Online</span>
+        </a>
+        <a href="../driver-sync-status/SyncStatus.html" class="px-2 py-2.5 rounded-md bg-light-surface-container text-light-on-surface flex items-center justify-center gap-1 tabular-nums">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">cloud_done</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">0 Pending</span>
+        </a>
+      </section>
+
+      <!-- Prominent Red END TRIP Button -->
+      <a href="../driver-end-confirm/EndTripConfirm.html" class="w-full min-h-[56px] px-5 rounded-md bg-light-error text-light-on-error shadow-md flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">stop_circle</span>
+        <span class="font-title text-title-md" data-design-text-token="title-md">END TRIP (When Stopped)</span>
+      </a>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Driver navigation" class="sticky bottom-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-2 py-1.5 grid grid-cols-4 items-center">
+      <a href="../driver-active-trip/ActiveTripDashboard.html" aria-current="page" class="flex flex-col items-center justify-center min-h-[48px] gap-0.5 text-action-blue">
+        <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full bg-light-primary-container">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Dashboard</span>
+      </a>
+      <a href="../driver-trip-progress/RouteTripProgress.html" class="flex flex-col items-center justify-center min-h-[48px] gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">alt_route</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Route</span>
+      </a>
+      <a href="../driver-sync-status/SyncStatus.html" class="flex flex-col items-center justify-center min-h-[48px] gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">sync</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Sync Status</span>
+      </a>
+      <a href="../driver-profile/DriverProfile.html" class="flex flex-col items-center justify-center min-h-[48px] gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

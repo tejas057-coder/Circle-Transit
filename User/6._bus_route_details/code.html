@@ -1,0 +1,355 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TransitPulse — Bus Route Details</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#0F2D6B',
+        'action-blue': '#1D4ED8',
+        'brand-teal': '#0D9488',
+        'status-active': '#16A34A',
+        'status-delayed': '#F59E0B',
+        'status-offline': '#DC2626',
+        'status-error': '#DC2626',
+        'route-1': '#2563EB',
+        'route-2': '#7C3AED',
+        'route-4': '#EA580C',
+        'route-4-badge': '#C2410C',
+        'route-5': '#0D9488',
+        'route-5-badge': '#0F766E',
+        'light-primary': '#0F2D6B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#0F2D6B',
+        'light-secondary': '#0D9488',
+        'light-on-secondary': '#1D1D1D',
+        'light-secondary-container': '#CCFBF1',
+        'light-on-secondary-container': '#115E59',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-active': '#15803D',
+        'light-on-active': '#FFFFFF',
+        'light-active-container': '#DCFCE7',
+        'light-on-active-container': '#14532D',
+        'light-delayed': '#B45309',
+        'light-on-delayed': '#FFFFFF',
+        'light-delayed-container': '#FEF3C7',
+        'light-on-delayed-container': '#78350F',
+        'light-offline': '#DC2626',
+        'light-on-offline': '#FFFFFF',
+        'light-offline-container': '#FEE2E2',
+        'light-on-offline-container': '#991B1B',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#1E3A8A',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#5EEAD4',
+        'dark-on-secondary': '#134E4A',
+        'dark-secondary-container': '#0F766E',
+        'dark-on-secondary-container': '#CCFBF1',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0F172A',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#090E1A',
+        'dark-surface-container-low': '#131C31',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#273549',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#F1F5F9',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-active': '#4ADE80',
+        'dark-on-active': '#052E16',
+        'dark-active-container': '#14532D',
+        'dark-on-active-container': '#DCFCE7',
+        'dark-delayed': '#FBBF24',
+        'dark-on-delayed': '#451A03',
+        'dark-delayed-container': '#78350F',
+        'dark-on-delayed-container': '#FEF3C7',
+        'dark-offline': '#9CA3AF',
+        'dark-on-offline': '#111827',
+        'dark-offline-container': '#374151',
+        'dark-on-offline-container': '#F3F4F6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'eta': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'eta-lg': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'eta-md': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="w-full max-w-[390px] md:max-w-[540px] min-h-[884px] mx-auto bg-light-surface flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="flex flex-col gap-4 px-4 pt-4 pb-6">
+
+      <!-- Contextual Back Header -->
+      <header class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="../transitpulse-search/BusRouteSearch.html" aria-label="Back to routes" class="w-11 h-11 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-2">
+              <span id="rd-badge" class="inline-flex items-center shrink-0 px-2 py-0.5 rounded-sm bg-route-1 text-light-on-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Route 1</span>
+              <span id="rd-meta" class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">17 stops • ~42 min</span>
+            </div>
+            <h1 id="rd-title" class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Koradi Naka → Morris College T-Point</h1>
+          </div>
+        </div>
+      </header>
+
+      <!-- Route Switcher (Routes 1, 2, 4, 5) & Direction Toggle -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 overflow-x-auto" role="group" aria-label="Select Nagpur route">
+          <button type="button" data-route="1" class="rd-route-btn px-3 py-1 rounded-full bg-route-1 text-light-on-primary font-label text-label-sm shrink-0" data-design-text-token="label-sm">R1</button>
+          <button type="button" data-route="2" class="rd-route-btn px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm shrink-0" data-design-text-token="label-sm">R2</button>
+          <button type="button" data-route="4" class="rd-route-btn px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm shrink-0" data-design-text-token="label-sm">R4</button>
+          <button type="button" data-route="5" class="rd-route-btn px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm shrink-0" data-design-text-token="label-sm">R5</button>
+        </div>
+        <button type="button" id="rd-reverse-btn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-action-blue shrink-0" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">swap_horiz</span>
+          Reverse
+        </button>
+      </div>
+
+      <!-- Nagpur Route Map Preview -->
+      <section aria-label="Route map preview" class="relative h-36 rounded-lg overflow-hidden border border-light-outline-variant">
+        <svg viewBox="0 0 358 144" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="358" height="144" fill="#F4F6F9"></rect>
+          <rect x="14" y="12" width="88" height="48" rx="4" fill="#EAEEF3"></rect>
+          <rect x="122" y="12" width="110" height="48" rx="4" fill="#DCFCE7"></rect>
+          <rect x="254" y="12" width="90" height="48" rx="4" fill="#EAEEF3"></rect>
+          <rect x="14" y="84" width="88" height="48" rx="4" fill="#EAEEF3"></rect>
+          <rect x="122" y="84" width="110" height="48" rx="4" fill="#EAEEF3"></rect>
+          <rect x="254" y="84" width="90" height="48" rx="4" fill="#EAEEF3"></rect>
+          <path d="M0 72 H358 M112 0 V144 M244 0 V144" stroke="#CBD5E1" stroke-width="11"></path>
+          <path d="M0 72 H358 M112 0 V144 M244 0 V144" stroke="#FFFFFF" stroke-width="8.5"></path>
+          <path id="rd-map-line" d="M 24 108 Q 84 72, 112 72 L 244 72 Q 290 72, 334 36" fill="none" stroke="#2563EB" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="24" cy="108" r="5" fill="#0F2D6B" stroke="#FFFFFF" stroke-width="2"></circle>
+          <circle cx="180" cy="72" r="9" fill="#15803D" opacity="0.2"></circle>
+          <circle cx="180" cy="72" r="6" fill="#15803D" stroke="#FFFFFF" stroke-width="2.5"></circle>
+          <circle cx="334" cy="36" r="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="3"></circle>
+        </svg>
+      </section>
+
+      <!-- Trip Progress & Selected Stop Arrival Info -->
+      <section aria-label="Trip progress" class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span id="rd-progress-label" class="font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">Active Bus NMC-104 • Stop 13 of 17</span>
+          <span id="rd-status-pill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-active-container text-light-on-active-container font-label text-label-sm" data-design-text-token="label-sm">Live</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+          <div id="rd-progress-bar" class="h-full w-3/4 rounded-full bg-route-1"></div>
+        </div>
+        <div id="rd-stop-detail" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Tap any stop below to view arriving buses at that stop.
+        </div>
+      </section>
+
+      <!-- Complete Ordered Stop Timeline -->
+      <section aria-label="Complete ordered stop list" class="flex flex-col">
+        <div id="rd-timeline" class="flex flex-col"></div>
+      </section>
+
+      <!-- Live Tracking CTA -->
+      <a href="../transitpulse-live-tracking/LiveBusTracking.html" class="w-full min-h-[48px] px-4 rounded-md bg-action-blue text-light-on-primary flex items-center justify-center gap-2 shadow-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">my_location</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Open Live Map</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var routes = {
+        '1': {
+          color: '#2563EB', badgeClass: 'bg-route-1', duration: '~42 min', busPos: 12, status: 'Live', busId: 'NMC-104',
+          stops: ['Koradi Naka','Wox Cooler','Farid Nagar','Railway Crossing 1','Faras Chowk','Mankapur Ring Road','Indoor Stadium Mankapur','Nelson Chowk','Pagal Khana Chowk','Sardar Chhaoni Chowk','Sadar Anjuman','Moti Mahal','Liberty Chowk','Kasturchand Park','RBI Chowk','Zero Mile Chowk','Morris College T-Point']
+        },
+        '2': {
+          color: '#7C3AED', badgeClass: 'bg-route-2', duration: '~50 min', busPos: 8, status: 'Offline', busId: 'NMC-203',
+          stops: ['Liberty Square','LIC Chowk','Gaddigodam','Gurudwara, Kamptee Road','Sai Mandir, Clark Town','Kadvi Chowk','Bezonbagh','10 No. Puliya','Indora Chowk','Lal Godam','Teka Naka','Automotive Chowk','Pioli Nadi','Uppalwadi','Khasara Naka No. 2','Bhilgaon','Naglok','Suman Vihar, Bhilgaon','Kapilansh Chowk','Khaire Village']
+        },
+        '4': {
+          color: '#EA580C', badgeClass: 'bg-route-4-badge', duration: '~65 min', busPos: 4, status: 'Delayed (+3m)', busId: 'NMC-408',
+          stops: ['Morris College T-Point','Moonlight','Panchasheel Chowk','Dhantoli','Lokmat Chowk','The Hitavada','Rahate Colony','Central Jail Quarters','Ajni Chowk','Ajni Metro Station','Sai Mandir','Chhatrapati Shivaji Maharaj Chowk','Snehnagar','Jaiprakash Nagar','Rajiv Nagar','Somalwada Chowk','Ujjwal Nagar','Sonegaon Police Station','Airport Metro Station','Babulkheda','Shivangaon Phata','Chinchbhavan Chowk','New Airport Metro Station','Khapri Naka','Tirupati Hotel','Khapri Phata','Parsodi','Empress Palace','Gavshimanapur','Sahara City','Jamtha']
+        },
+        '5': {
+          color: '#0D9488', badgeClass: 'bg-route-5-badge', duration: '~55 min', busPos: 4, status: 'Live', busId: 'NMC-512',
+          stops: ['Jhansi Rani Chowk','University Library','Institute of Engineers','Dharampeth','Shankar Nagar Square','LAD College','NIT Swimming Pool','Ambazari T-Point','Dharampeth College','Subhash Nagar','Hingna T-Point','Yashoda Nagar','Vasudev Nagar','Hingna Naka','Balaji Nagar','Mahindra Colony','Lokmanya Nagar','IC Chowk','Electronic Zone Chowk','Rajiv Nagar','YCCE College','Wanadongri','Mahajan Wadi','Ginning Press','Hingna Raipur','Hingna Gaon']
+        }
+      };
+
+      var currentRoute = '1';
+      var reversed = false;
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('route') && routes[params.get('route')]) currentRoute = params.get('route');
+
+      function renderRoute() {
+        var r = routes[currentRoute];
+        var stops = reversed ? r.stops.slice().reverse() : r.stops.slice();
+        var busIdx = reversed ? (stops.length - 1 - r.busPos) : r.busPos;
+
+        var badge = document.getElementById('rd-badge');
+        badge.textContent = 'Route ' + currentRoute;
+        badge.className = 'inline-flex items-center shrink-0 px-2 py-0.5 rounded-sm text-light-on-primary font-label text-label-sm tabular-nums ' + r.badgeClass;
+
+        document.getElementById('rd-meta').textContent = stops.length + ' stops • ' + r.duration;
+        document.getElementById('rd-title').textContent = stops[0] + ' → ' + stops[stops.length - 1];
+        document.getElementById('rd-map-line').setAttribute('stroke', r.color);
+        document.getElementById('rd-progress-label').textContent = 'Bus ' + r.busId + ' • Stop ' + (busIdx + 1) + ' of ' + stops.length;
+        document.getElementById('rd-status-pill').textContent = r.status;
+        document.getElementById('rd-progress-bar').style.width = Math.round(((busIdx + 1) / stops.length) * 100) + '%';
+        document.getElementById('rd-progress-bar').style.backgroundColor = r.color;
+
+        var tl = document.getElementById('rd-timeline');
+        tl.innerHTML = '';
+        stops.forEach(function (stop, idx) {
+          var isPast = idx < busIdx;
+          var isCurr = idx === busIdx;
+          var isLast = idx === stops.length - 1;
+          var row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'w-full text-left flex items-stretch gap-3';
+          var dot = isCurr
+            ? '<span class="w-7 h-7 rounded-full bg-action-blue text-light-on-primary flex items-center justify-center shadow-sm shrink-0"><span class="material-symbols-outlined text-[15px]" style="font-variation-settings:\'FILL\' 1;">directions_bus</span></span>'
+            : (isPast
+              ? '<span class="w-6 h-6 rounded-full bg-light-active-container text-light-active flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[13px]">check</span></span>'
+              : '<span class="w-5 h-5 mt-0.5 rounded-full bg-light-surface border-2 ' + (idx === busIdx + 1 ? 'border-action-blue' : 'border-light-outline') + ' shrink-0"></span>');
+          var line = isLast ? '' : '<span class="w-0.5 flex-1 min-h-[20px] ' + (isPast ? 'bg-light-active' : 'bg-light-outline-variant') + '"></span>';
+          var etaTxt = isCurr ? 'At stop now' : (isPast ? 'Passed' : ('~' + ((idx - busIdx) * 3) + ' min'));
+          row.innerHTML = '<div class="flex flex-col items-center w-7 shrink-0">' + dot + line + '</div>' +
+            '<div class="flex-1 flex items-center justify-between pb-3 pt-0.5 gap-2">' +
+              '<span class="font-body text-body-md ' + (isCurr ? 'font-semibold text-action-blue' : (isPast ? 'text-light-on-surface-variant' : 'text-light-on-surface')) + '">' + (idx + 1) + '. ' + stop + '</span>' +
+              '<span class="font-label text-label-sm tabular-nums shrink-0 ' + (isCurr ? 'text-action-blue' : 'text-light-on-surface-variant') + '">' + etaTxt + '</span>' +
+            '</div>';
+          row.addEventListener('click', function () {
+            document.getElementById('rd-stop-detail').textContent = 'Selected: ' + stop + ' — Next Route ' + currentRoute + ' arrival: ' + (isCurr ? 'Arriving now' : (isPast ? 'Next bus in ~18 min' : ((idx - busIdx) * 3) + ' min'));
+          });
+          tl.appendChild(row);
+        });
+      }
+
+      document.querySelectorAll('.rd-route-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentRoute = btn.getAttribute('data-route');
+          reversed = false;
+          document.querySelectorAll('.rd-route-btn').forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('bg-route-1', active && currentRoute === '1');
+            b.classList.toggle('bg-route-2', active && currentRoute === '2');
+            b.classList.toggle('bg-route-4-badge', active && currentRoute === '4');
+            b.classList.toggle('bg-route-5-badge', active && currentRoute === '5');
+            b.classList.toggle('text-light-on-primary', active);
+            b.classList.toggle('bg-light-surface-container-lowest', !active);
+            b.classList.toggle('text-light-on-surface', !active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-light-outline-variant', !active);
+          });
+          renderRoute();
+        });
+      });
+
+      document.getElementById('rd-reverse-btn').addEventListener('click', function () {
+        reversed = !reversed;
+        renderRoute();
+      });
+
+      renderRoute();
+    })();
+  </script>
+
+
+</body></html>

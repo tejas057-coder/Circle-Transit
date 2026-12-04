@@ -1,0 +1,463 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TransitPulse — Live Bus Tracking</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#0F2D6B',
+        'action-blue': '#1D4ED8',
+        'brand-teal': '#0D9488',
+        'status-active': '#16A34A',
+        'status-delayed': '#F59E0B',
+        'status-offline': '#DC2626',
+        'status-error': '#DC2626',
+        'route-1': '#2563EB',
+        'route-2': '#7C3AED',
+        'route-4': '#EA580C',
+        'route-4-badge': '#C2410C',
+        'route-5': '#0D9488',
+        'route-5-badge': '#0F766E',
+        'light-primary': '#0F2D6B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#0F2D6B',
+        'light-secondary': '#0D9488',
+        'light-on-secondary': '#1D1D1D',
+        'light-secondary-container': '#CCFBF1',
+        'light-on-secondary-container': '#115E59',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-active': '#15803D',
+        'light-on-active': '#FFFFFF',
+        'light-active-container': '#DCFCE7',
+        'light-on-active-container': '#14532D',
+        'light-delayed': '#B45309',
+        'light-on-delayed': '#FFFFFF',
+        'light-delayed-container': '#FEF3C7',
+        'light-on-delayed-container': '#78350F',
+        'light-offline': '#DC2626',
+        'light-on-offline': '#FFFFFF',
+        'light-offline-container': '#FEE2E2',
+        'light-on-offline-container': '#991B1B',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#1E3A8A',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#5EEAD4',
+        'dark-on-secondary': '#134E4A',
+        'dark-secondary-container': '#0F766E',
+        'dark-on-secondary-container': '#CCFBF1',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0F172A',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#090E1A',
+        'dark-surface-container-low': '#131C31',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#273549',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#F1F5F9',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-active': '#4ADE80',
+        'dark-on-active': '#052E16',
+        'dark-active-container': '#14532D',
+        'dark-on-active-container': '#DCFCE7',
+        'dark-delayed': '#FBBF24',
+        'dark-on-delayed': '#451A03',
+        'dark-delayed-container': '#78350F',
+        'dark-on-delayed-container': '#FEF3C7',
+        'dark-offline': '#9CA3AF',
+        'dark-on-offline': '#111827',
+        'dark-offline-container': '#374151',
+        'dark-on-offline-container': '#F3F4F6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'eta': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'eta-lg': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'eta-md': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="relative w-full max-w-[390px] md:max-w-[540px] min-h-[884px] mx-auto bg-light-surface overflow-hidden flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Nagpur OSM/Rapido-Style Interactive Transit Map Layer -->
+    <div class="absolute inset-0 z-0" aria-label="Nagpur live bus tracking map">
+      <svg id="live-map-svg" viewBox="0 0 390 844" class="w-full h-full object-cover transition-transform duration-200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <rect width="390" height="844" fill="#F4F6F9"></rect>
+        <!-- Ambazari / Futala Water & Parks -->
+        <path d="M 12 240 Q 48 220, 74 256 T 42 308 Q 10 296, 12 240 Z" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1.5"></path>
+        <rect x="148" y="88" width="94" height="58" rx="4" fill="#DCFCE7"></rect>
+        <text x="156" y="104" fill="#15803D" font-family="Inter, sans-serif" font-size="8.5" font-weight="600">Kasturchand Park</text>
+        <text x="16" y="274" fill="#1D4ED8" font-family="Inter, sans-serif" font-size="8" font-weight="600">Ambazari</text>
+        <!-- City Blocks & Major Nagpur Corridors -->
+        <path d="M0 176 H390 M0 326 H390 M195 0 V560 M286 0 V560" stroke="#CBD5E1" stroke-width="14" stroke-linecap="round"></path>
+        <path d="M0 176 H390 M0 326 H390 M195 0 V560 M286 0 V560" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"></path>
+        <text x="20" y="179" fill="#64748B" font-family="Inter, sans-serif" font-size="9" font-weight="600">Sadar • Amravati Rd</text>
+        <text x="20" y="329" fill="#64748B" font-family="Inter, sans-serif" font-size="9" font-weight="600">Hingna Rd</text>
+        <text x="202" y="420" fill="#64748B" font-family="Inter, sans-serif" font-size="9" font-weight="600">Wardha Rd</text>
+
+        <!-- Route 1: Koradi Naka -> Morris College T-Point (#2563EB) -->
+        <path id="path-r1" class="route-path" data-route-path="1" d="M 195 24 L 195 176 L 195 276" fill="none" stroke="#2563EB" stroke-width="6" stroke-linecap="round"></path>
+        <!-- Route 2: Liberty Square -> Khaire Village (#7C3AED) -->
+        <path id="path-r2" class="route-path hidden" data-route-path="2" d="M 195 176 L 286 150 L 366 64" fill="none" stroke="#7C3AED" stroke-width="6" stroke-linecap="round"></path>
+        <!-- Route 4: Morris College T-Point -> Jamtha (#EA580C) -->
+        <path id="path-r4" class="route-path hidden" data-route-path="4" d="M 195 276 L 195 490" fill="none" stroke="#EA580C" stroke-width="6" stroke-linecap="round"></path>
+        <!-- Route 5: Jhansi Rani Chowk -> Hingna Gaon (#0D9488) -->
+        <path id="path-r5" class="route-path hidden" data-route-path="5" d="M 170 276 L 96 326 L 24 388" fill="none" stroke="#0D9488" stroke-width="6" stroke-linecap="round"></path>
+
+        <!-- Key Stop & Transfer Markers -->
+        <circle cx="195" cy="176" r="6.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="3"></circle>
+        <circle cx="195" cy="276" r="8" fill="#FFFFFF" stroke="#0F2D6B" stroke-width="3.5"></circle>
+        <circle cx="286" cy="150" r="6" fill="#FFFFFF" stroke="#7C3AED" stroke-width="3"></circle>
+        <circle cx="195" cy="392" r="6" fill="#FFFFFF" stroke="#EA580C" stroke-width="3"></circle>
+        <circle cx="96" cy="326" r="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="3"></circle>
+
+        <!-- Passenger Location -->
+        <circle cx="176" cy="240" r="16" fill="#1D4ED8" opacity="0.16"></circle>
+        <circle cx="176" cy="240" r="6" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2.5"></circle>
+      </svg>
+
+      <!-- Live Route 1 Bus Markers (Selected Route Only) -->
+      <button type="button" data-bus="1" data-bus-id="1" class="bus-marker absolute left-[144px] top-[200px] inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-active text-light-on-active shadow-md border-2 border-light-surface-bright ring-4 ring-action-blue/30">
+        <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_bus</span>
+        <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">NMC-104</span>
+        <span class="material-symbols-outlined text-[13px]" aria-hidden="true">south</span>
+      </button>
+
+      <button type="button" data-bus="1" data-bus-id="1b" class="bus-marker absolute left-[144px] top-[96px] inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-active text-light-on-active shadow-md border-2 border-light-surface-bright">
+        <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_bus</span>
+        <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">NMC-108</span>
+        <span class="material-symbols-outlined text-[13px]" aria-hidden="true">south</span>
+      </button>
+
+      <!-- Delayed Route 4 Bus Marker (Hidden unless Route 4 selected) -->
+      <button type="button" data-bus="4" data-bus-id="4" class="bus-marker hidden absolute left-[144px] top-[348px] inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-delayed-container text-light-on-delayed-container shadow-sm border-2 border-route-4">
+        <span class="material-symbols-outlined text-[14px] text-light-delayed" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_bus</span>
+        <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">NMC-408</span>
+        <span class="material-symbols-outlined text-[13px]" aria-hidden="true">south</span>
+      </button>
+
+      <!-- Live Route 5 Bus Marker (Hidden unless Route 5 selected) -->
+      <button type="button" data-bus="5" data-bus-id="5" class="bus-marker hidden absolute left-[52px] top-[308px] inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container shadow-sm border-2 border-route-5">
+        <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_bus</span>
+        <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">NMC-512</span>
+        <span class="material-symbols-outlined text-[13px]" aria-hidden="true">south_west</span>
+      </button>
+
+      <!-- Offline Route 2 Bus Marker (Hidden unless Route 2 selected) -->
+      <button type="button" data-bus="2" data-bus-id="2" class="bus-marker hidden absolute left-[244px] top-[120px] inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-offline-container text-light-on-offline-container shadow-sm border-2 border-dashed border-light-offline">
+        <span class="material-symbols-outlined text-[14px] text-light-offline" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_bus</span>
+        <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">NMC-203</span>
+      </button>
+    </div>
+
+    <!-- Top Map Controls & Specific Route Filter Chips -->
+    <header class="relative z-10 px-4 pt-4 flex flex-col gap-2">
+      <div class="flex items-start justify-between gap-2">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface shadow-md border border-light-outline-variant">
+          <span class="w-2 h-2 rounded-full bg-status-active" aria-hidden="true"></span>
+          <span id="map-freshness" class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Route 1 Live • 2 buses</span>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <button type="button" id="zoom-in" aria-label="Zoom in" class="w-10 h-10 rounded-md bg-light-surface-container-lowest text-light-on-surface shadow-md border border-light-outline-variant flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          </button>
+          <button type="button" id="zoom-out" aria-label="Zoom out" class="w-10 h-10 rounded-md bg-light-surface-container-lowest text-light-on-surface shadow-md border border-light-outline-variant flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">remove</span>
+          </button>
+          <button type="button" id="recenter-btn" aria-label="Recenter on my location" class="w-10 h-10 rounded-full bg-light-surface-container-lowest text-action-blue shadow-md border border-light-outline-variant flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">my_location</span>
+          </button>
+        </div>
+      </div>
+
+    </header>
+
+    <!-- Draggable/Expandable Bottom Sheet + Bottom Nav -->
+    <div class="relative z-10 mt-auto flex flex-col">
+      <section aria-label="Available buses on this route" class="bg-light-surface-container-lowest rounded-t-xl shadow-lg border-t border-light-outline-variant px-4 pt-2 pb-4 flex flex-col gap-3">
+        <button type="button" id="sheet-toggle" aria-expanded="true" aria-controls="sheet-details" class="w-full flex flex-col items-center py-1">
+          <span class="w-10 h-1 rounded-full bg-light-surface-container-high" aria-hidden="true"></span>
+        </button>
+
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Select Bus</h1>
+              <span class="px-2 py-0.5 rounded-sm bg-route-1 text-light-on-primary font-label text-label-sm shrink-0" data-design-text-token="label-sm">Route 1</span>
+            </div>
+            <span id="sheet-route" class="font-label text-label-sm text-light-on-surface-variant truncate" data-design-text-token="label-sm">Koradi Naka → Morris College T-Point</span>
+          </div>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-active-container text-light-on-active-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-status-active" aria-hidden="true"></span>
+            2 Live
+          </span>
+        </div>
+
+        <div id="sheet-details" class="flex flex-col gap-2" aria-label="Available buses on this route">
+          <button type="button" data-select-bus="1" class="bus-option p-3 rounded-md border border-action-blue bg-light-primary-container/40 text-left flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-action-blue shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_bus</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">NMC-104</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant truncate" data-design-text-token="label-sm">At Liberty Chowk • Next: Kasturchand Park</span>
+              </div>
+            </div>
+            <span class="font-eta text-eta-md text-action-blue tabular-nums shrink-0" data-design-text-token="eta-md">4 min</span>
+          </button>
+
+          <button type="button" data-select-bus="1b" class="bus-option p-3 rounded-md border border-light-outline-variant bg-light-surface-container-low text-left flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-light-active shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_bus</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">NMC-108</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant truncate" data-design-text-token="label-sm">At Mankapur Ring Rd • Next: Nelson Chowk</span>
+              </div>
+            </div>
+            <span class="font-eta text-eta-md text-light-active tabular-nums shrink-0" data-design-text-token="eta-md">11 min</span>
+          </button>
+
+          <button type="button" id="track-bus-btn" class="w-full min-h-[44px] px-4 rounded-md bg-action-blue text-light-on-primary flex items-center justify-center gap-2 font-label text-label-lg shadow-sm mt-1" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">my_location</span>
+            <span id="track-bus-label">Track Bus • NMC-104</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Unified 4-Tab Bottom Navigation (Home, Routes, Live Map, Nearby Stops) -->
+      <nav aria-label="Primary navigation" class="bg-light-surface-container-lowest border-t border-light-outline-variant px-2 py-1.5 grid grid-cols-4 items-center">
+        <a href="../transitpulse-home/HomeScreen.html" class="flex flex-col items-center justify-center min-h-[48px] gap-0.5 text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../transitpulse-search/BusRouteSearch.html" class="flex flex-col items-center justify-center min-h-[48px] gap-0.5 text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">alt_route</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Routes</span>
+        </a>
+        <a href="../transitpulse-live-tracking/LiveBusTracking.html" aria-current="page" class="flex flex-col items-center justify-center min-h-[48px] gap-0.5 text-action-blue">
+          <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full bg-light-primary-container">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">map</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Live Map</span>
+        </a>
+        <a href="../transitpulse-nearby-stops/NearbyBusStops.html" class="flex flex-col items-center justify-center min-h-[48px] gap-0.5 text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">departure_board</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Nearby Stops</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('sheet-toggle');
+      var details = document.getElementById('sheet-details');
+      if (toggle && details) {
+        toggle.addEventListener('click', function () {
+          var expanded = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          details.classList.toggle('hidden', expanded);
+        });
+      }
+
+      var mapSvg = document.getElementById('live-map-svg');
+      var scale = 1;
+      var zin = document.getElementById('zoom-in');
+      var zout = document.getElementById('zoom-out');
+      var recenter = document.getElementById('recenter-btn');
+      if (zin && mapSvg) zin.addEventListener('click', function () { scale = Math.min(1.24, scale + 0.12); mapSvg.style.transform = 'scale(' + scale + ')'; });
+      if (zout && mapSvg) zout.addEventListener('click', function () { scale = Math.max(0.92, scale - 0.12); mapSvg.style.transform = 'scale(' + scale + ')'; });
+      if (recenter && mapSvg) recenter.addEventListener('click', function () { scale = 1; mapSvg.style.transform = 'scale(1)'; });
+
+      var buses = {
+        '1': { label: 'Route 1 • NMC-104', route: 'Koradi Naka → Morris College T-Point', stop: 'At: Liberty Chowk • Next: Kasturchand Park', eta: '4', prog: 'Stop 13 of 17', fresh: 'Route 1 Live • 2 buses' },
+        '1b': { label: 'Route 1 • NMC-108', route: 'Koradi Naka → Morris College T-Point', stop: 'At: Mankapur Ring Rd • Next: Nelson Chowk', eta: '11', prog: 'Stop 6 of 17', fresh: 'Route 1 Live • 2 buses' },
+        '2': { label: 'Route 2 • NMC-203', route: 'Liberty Square → Khaire Village', stop: 'Last known: Indora Chowk • Signal lost', eta: '--', prog: 'Stop 9 of 20', fresh: 'Route 2 Offline • 1 bus' },
+        '4': { label: 'Route 4 • NMC-408', route: 'Morris College T-Point → Jamtha', stop: 'At: Lokmat Chowk • Next: Ajni Chowk', eta: '9', prog: 'Stop 5 of 31', fresh: 'Route 4 Delayed (+3m) • 1 bus' },
+        '5': { label: 'Route 5 • NMC-512', route: 'Jhansi Rani Chowk → Hingna Gaon', stop: 'At: Shankar Nagar Square • Next: LAD College', eta: '6', prog: 'Stop 5 of 26', fresh: 'Route 5 Live • 1 bus' }
+      };
+
+      var markers = document.querySelectorAll('.bus-marker');
+      var paths = document.querySelectorAll('.route-path');
+      var filters = document.querySelectorAll('.route-filter');
+      var busOptions = document.querySelectorAll('.bus-option');
+
+      function selectBus(busId) {
+        var d = buses[busId];
+        if (!d) return;
+        markers.forEach(function (x) {
+          x.classList.toggle('ring-4', x.getAttribute('data-bus-id') === busId);
+          x.classList.toggle('ring-action-blue/30', x.getAttribute('data-bus-id') === busId);
+        });
+        busOptions.forEach(function (opt) {
+          var active = opt.getAttribute('data-select-bus') === busId;
+          opt.classList.toggle('border-action-blue', active);
+          opt.classList.toggle('bg-light-primary-container/40', active);
+          opt.classList.toggle('border-light-outline-variant', !active);
+          opt.classList.toggle('bg-light-surface-container-low', !active);
+        });
+        var routeEl = document.getElementById('sheet-route');
+        var freshEl = document.getElementById('map-freshness');
+        var trackLabelEl = document.getElementById('track-bus-label');
+        if (routeEl) routeEl.textContent = d.route;
+        if (freshEl) freshEl.textContent = d.fresh;
+        if (trackLabelEl) {
+          var busCode = d.label.split('•').pop().trim();
+          trackLabelEl.textContent = 'Track Bus • ' + busCode;
+        }
+      }
+
+      var trackBtn = document.getElementById('track-bus-btn');
+      var tracking = false;
+      if (trackBtn) {
+        trackBtn.addEventListener('click', function () {
+          tracking = !tracking;
+          var labelEl = document.getElementById('track-bus-label');
+          var busCode = labelEl ? labelEl.textContent.replace('Track Bus • ', '').replace('Tracking ', '') : 'NMC-104';
+          if (labelEl) labelEl.textContent = tracking ? 'Tracking ' + busCode : 'Track Bus • ' + busCode;
+          trackBtn.classList.toggle('bg-light-active', tracking);
+          trackBtn.classList.toggle('text-light-on-active', tracking);
+          trackBtn.classList.toggle('bg-action-blue', !tracking);
+          trackBtn.classList.toggle('text-light-on-primary', !tracking);
+        });
+      }
+
+      busOptions.forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          selectBus(opt.getAttribute('data-select-bus'));
+        });
+      });
+
+      function selectRoute(r) {
+        filters.forEach(function (x) {
+          var active = x.getAttribute('data-route') === r;
+          x.classList.toggle('bg-light-primary', active);
+          x.classList.toggle('text-light-on-primary', active);
+          x.classList.toggle('bg-light-surface-container-lowest', !active);
+          x.classList.toggle('text-light-on-surface', !active);
+        });
+        paths.forEach(function (p) {
+          p.classList.toggle('hidden', p.getAttribute('data-route-path') !== r);
+        });
+        markers.forEach(function (m) {
+          m.classList.toggle('hidden', m.getAttribute('data-bus') !== r);
+        });
+        selectBus(r);
+      }
+
+      markers.forEach(function (m) {
+        m.addEventListener('click', function () {
+          selectBus(m.getAttribute('data-bus-id'));
+        });
+      });
+
+      filters.forEach(function (f) {
+        f.addEventListener('click', function () {
+          selectRoute(f.getAttribute('data-route'));
+        });
+      });
+
+      var params = new URLSearchParams(window.location.search);
+      var initialRoute = params.get('route');
+      if (initialRoute && buses[initialRoute]) {
+        selectRoute(initialRoute);
+      }
+    })();
+  </script>
+
+
+</body></html>
