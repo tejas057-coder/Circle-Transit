@@ -3,18 +3,19 @@
   box-sizing: border-box;
 }
 
-body {
+body:has(.app) {
   margin: 0;
   background: #f1f5f9;
   color: #0f172a;
   font-family: "Inter", sans-serif;
 }
 
-button, input {
+.app button,
+.app input {
   font: inherit;
 }
 
-button {
+.app button {
   cursor: pointer;
 }
 
@@ -127,7 +128,7 @@ button {
   background: #f8fafc;
 }
 
-h1 {
+.app h1 {
   margin: 0;
   font-size: 22px;
   line-height: 1.3;

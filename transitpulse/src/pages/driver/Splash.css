@@ -1,0 +1,119 @@
+/* Scoped styles and design tokens for Driver Splash Screen (preserved from Driver/driver_1._splash_screen/code.html) */
+
+.driver-splash-page {
+  width: 100%;
+  min-height: 100vh;
+  text-align: left;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.driver-splash-page p {
+  margin: 0;
+}
+
+/* Custom Tailwind theme color tokens */
+.driver-splash-page .bg-light-background {
+  background-color: #ffffff;
+}
+
+.driver-splash-page .text-light-on-background {
+  color: #0f172a;
+}
+
+.driver-splash-page .bg-light-surface {
+  background-color: #ffffff;
+}
+
+.driver-splash-page .bg-light-primary-container {
+  background-color: #dbeafe;
+}
+
+.driver-splash-page .text-light-on-primary-container {
+  color: #0f2d6b;
+}
+
+.driver-splash-page .text-light-primary {
+  color: #0f2d6b;
+}
+
+.driver-splash-page .bg-action-blue {
+  background-color: #1d4ed8;
+}
+
+.driver-splash-page .text-light-on-surface-variant {
+  color: #475569;
+}
+
+/* Custom Tailwind theme spacing & sizing tokens */
+.driver-splash-page .px-gutter-xl {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.driver-splash-page .py-section {
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.driver-splash-page .gap-gutter-md {
+  gap: 12px;
+}
+
+.driver-splash-page .w-68 {
+  width: 17rem;
+  max-width: 100%;
+}
+
+/* Custom Tailwind theme typography tokens */
+.driver-splash-page .font-body,
+.driver-splash-page .font-label,
+.driver-splash-page .font-title {
+  font-family: "Inter", sans-serif;
+}
+
+.driver-splash-page .text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+
+.driver-splash-page .text-title-md {
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+/* Original inline styles from code.html */
+.driver-splash-page .material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+@keyframes progress-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(40%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.driver-splash-page .m3-progress-bar {
+  animation: progress-slide 1.5s cubic-bezier(0.2, 0, 0, 1) infinite;
+}

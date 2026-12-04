@@ -1,12 +1,24 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
+import Splash from "./pages/driver/Splash";
 
 function App() {
+  const [pathname, setPathname] = useState(() => window.location.pathname);
   const [source, setSource] = useState("Liberty Chowk");
   const [destination, setDestination] = useState("");
   const [location, setLocation] = useState("Liberty Chowk, Nagpur");
   const [offline, setOffline] = useState(false);
+
+  useEffect(() => {
+    const handlePopState = () => setPathname(window.location.pathname);
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  if (pathname === "/driver/splash") {
+    return <Splash />;
+  }
 
   const popular = [
     "Morris College T-Point",
