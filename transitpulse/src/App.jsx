@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 import Splash from "./pages/driver/Splash";
+import Login from "./pages/driver/Login";
 
 function App() {
   const [pathname, setPathname] = useState(() => window.location.pathname);
@@ -9,6 +10,7 @@ function App() {
   const [destination, setDestination] = useState("");
   const [location, setLocation] = useState("Liberty Chowk, Nagpur");
   const [offline, setOffline] = useState(false);
+  
 
   useEffect(() => {
     const handlePopState = () => setPathname(window.location.pathname);
@@ -17,8 +19,12 @@ function App() {
   }, []);
 
   if (pathname === "/driver/splash") {
-    return <Splash />;
-  }
+  return <Splash />;
+}
+
+if (pathname === "/driver/login") {
+  return <Login />;
+}
 
   const popular = [
     "Morris College T-Point",

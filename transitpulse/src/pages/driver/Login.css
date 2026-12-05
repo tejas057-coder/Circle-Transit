@@ -1,0 +1,235 @@
+/* Scoped styles and design tokens for Driver Login Screen (preserved from Driver/driver_2._login/code.html) */
+
+/* Isolate Driver Login from global starter rules in index.css when mounted inside #root */
+html:root:has(.driver-login-page) {
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0px;
+  color-scheme: light;
+  color: #0f172a;
+  background-color: #ffffff;
+}
+
+body:has(.driver-login-page) {
+  margin: 0;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: "Inter", sans-serif;
+}
+
+html #root:has(.driver-login-page) {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  text-align: left;
+  border-inline: 0;
+  min-height: 100vh;
+  display: block;
+}
+
+.driver-login-page {
+  width: 100%;
+  min-height: 100vh;
+  text-align: left;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root .driver-login-page h1,
+#root .driver-login-page p,
+.driver-login-page h1,
+.driver-login-page p {
+  margin: 0;
+}
+
+.driver-login-page button {
+  cursor: pointer;
+}
+
+.driver-login-page input {
+  box-sizing: border-box;
+}
+
+@media (max-width: 639px) {
+  .driver-login-page .driver-login-main {
+    min-height: 100dvh;
+  }
+}
+
+/* Custom Tailwind theme color tokens */
+.driver-login-page .bg-light-background {
+  background-color: #ffffff;
+}
+
+.driver-login-page .text-light-on-background {
+  color: #0f172a;
+}
+
+.driver-login-page .bg-light-surface {
+  background-color: #ffffff;
+}
+
+.driver-login-page .text-light-primary {
+  color: #0f2d6b;
+}
+
+.driver-login-page .bg-light-primary {
+  background-color: #0f2d6b;
+}
+
+.driver-login-page .text-light-on-primary {
+  color: #ffffff;
+}
+
+#root .driver-login-page .text-light-on-surface,
+.driver-login-page .text-light-on-surface {
+  color: #0f172a;
+}
+
+.driver-login-page .text-light-on-surface-variant {
+  color: #475569;
+}
+
+.driver-login-page .bg-light-active-container {
+  background-color: #dcfce7;
+}
+
+.driver-login-page .text-light-on-active-container {
+  color: #14532d;
+}
+
+.driver-login-page .bg-status-active {
+  background-color: #16a34a;
+}
+
+.driver-login-page .bg-light-surface-container-low {
+  background-color: #f8fafc;
+}
+
+.driver-login-page .border-light-outline-variant {
+  border-color: #cbd5e1;
+}
+
+.driver-login-page .focus\:border-light-primary:focus {
+  border-color: #0f2d6b;
+}
+
+.driver-login-page .focus\:ring-0:focus {
+  --tw-ring-shadow: 0 0 #0000;
+  box-shadow: none;
+  outline: none;
+}
+
+.driver-login-page .bg-light-error-container {
+  background-color: #fee2e2;
+}
+
+.driver-login-page .border-light-error {
+  border-color: #dc2626;
+}
+
+.driver-login-page .text-light-error {
+  color: #dc2626;
+}
+
+.driver-login-page .text-light-on-error-container {
+  color: #991b1b;
+}
+
+/* Custom Tailwind theme border-radius tokens */
+.driver-login-page .rounded-sm {
+  border-radius: 8px;
+}
+
+.driver-login-page .rounded-md {
+  border-radius: 12px;
+}
+
+.driver-login-page .rounded-full {
+  border-radius: 9999px;
+}
+
+/* Custom Tailwind theme spacing tokens */
+.driver-login-page .px-gutter-xl {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.driver-login-page .gap-gutter-lg {
+  gap: 16px;
+}
+
+.driver-login-page .gap-gutter-md {
+  gap: 12px;
+}
+
+/* Custom Tailwind theme typography tokens */
+#root .driver-login-page .font-body,
+#root .driver-login-page .font-title,
+#root .driver-login-page .font-label,
+#root .driver-login-page .font-headline,
+.driver-login-page .font-body,
+.driver-login-page .font-title,
+.driver-login-page .font-label,
+.driver-login-page .font-headline {
+  font-family: "Inter", sans-serif;
+}
+
+#root .driver-login-page .text-headline-lg,
+.driver-login-page .text-headline-lg {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+}
+
+.driver-login-page .text-title-md {
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+.driver-login-page .text-body-lg {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.driver-login-page .text-body-md {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.driver-login-page .text-label-lg {
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+}
+
+.driver-login-page .text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+
+/* Original inline styles from code.html */
+.driver-login-page .material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
