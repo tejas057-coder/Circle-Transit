@@ -1,0 +1,2175 @@
+/* ==========================================================================
+   TransitPulse Driver Global Theme Variables & Base Styles
+   Edit these CSS variables to change colors, fonts, or spacing across the app.
+   ========================================================================== */
+
+:root {
+  /* Brand colors */
+  --color-brand-blue: #0F2D6B;
+  --color-action-blue: #1D4ED8;
+  --color-brand-teal: #0D9488;
+
+  /* Surface & text colors */
+  --color-background: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-low: #F8FAFC;
+  --color-text-primary: #0F172A;
+  --color-text-muted: #475569;
+  --color-outline-variant: #CBD5E1;
+
+  /* Container & badge colors */
+  --color-primary-container: #DBEAFE;
+  --color-secondary-container: #CCFBF1;
+  --color-on-secondary-container: #115E59;
+
+  /* Status & route accent colors */
+  --color-active: #15803D;
+  --color-status-active: #16A34A;
+  --color-active-container: #DCFCE7;
+  --color-on-active-container: #14532D;
+  --color-delayed: #B45309;
+  --color-delayed-container: #FEF3C7;
+  --color-on-delayed-container: #78350F;
+  --color-error: #DC2626;
+  --color-error-container: #FEE2E2;
+  --color-on-error-container: #991B1B;
+  --color-route-line: #CBD5E1;
+
+  /* Font families */
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+   Splash Screen Layout (Matches Passenger App)
+   ========================================================================== */
+
+.splash-page {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 32px 24px;
+  background-color: var(--color-surface);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (min-width: 768px) {
+  .splash-page {
+    max-width: 540px;
+  }
+}
+
+.route-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.splash-header {
+  position: relative;
+  z-index: 10;
+  padding-top: 16px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background-color: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+
+.status-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--color-active);
+}
+
+.brand-section {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 256px;
+  height: auto;
+  object-fit: contain;
+}
+
+.brand-fallback-title {
+  font-size: 32px;
+  line-height: 38px;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+  color: var(--color-brand-blue);
+}
+
+.brand-tagline {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.splash-footer {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--color-primary-container);
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 40%;
+  height: 100%;
+  border-radius: 9999px;
+  background-color: var(--color-action-blue);
+  animation: progress-slide 1.5s cubic-bezier(0.2, 0, 0, 1) infinite;
+}
+
+@keyframes progress-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(40%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.loader-caption-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.loader-status-text {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.continue-button {
+  background: none;
+  border: none;
+  padding: 2px 6px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  color: var(--color-action-blue);
+}
+
+.continue-button:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Driver Login Page
+   ========================================================================== */
+
+.driver-page-shell {
+  width: 100%;
+  max-width: 390px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 32px 24px;
+  background-color: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+@media (min-width: 768px) {
+  .driver-page-shell {
+    max-width: 540px;
+  }
+}
+
+.driver-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.driver-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.driver-header-logo {
+  width: 48px;
+  height: 36px;
+  object-fit: contain;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.driver-header-fallback {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-brand-blue);
+}
+
+.driver-header-titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.driver-header-title {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--color-brand-blue);
+}
+
+.driver-header-subtitle {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.driver-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: none;
+  border-radius: 9999px;
+  background-color: var(--color-active-container);
+  color: var(--color-on-active-container);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.driver-status-pill.offline {
+  background-color: var(--color-error-container);
+  color: var(--color-on-error-container);
+}
+
+.driver-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--color-status-active);
+}
+
+.driver-status-pill.offline .driver-status-dot {
+  background-color: var(--color-error);
+}
+
+.login-section {
+  width: 100%;
+  margin: auto 0;
+  padding: 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.login-heading {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.login-subtitle {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-muted);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.form-input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background-color: var(--color-surface-low);
+  border: 1px solid var(--color-outline-variant);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-text-primary);
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: var(--color-brand-blue);
+}
+
+.password-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input {
+  padding-right: 48px;
+}
+
+.password-toggle-button {
+  position: absolute;
+  right: 4px;
+  width: 48px;
+  height: 48px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+}
+
+.login-error-box {
+  padding: 12px;
+  border-radius: 12px;
+  background-color: var(--color-error-container);
+  border: 1px solid var(--color-error);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.login-error-icon {
+  font-size: 18px;
+  color: var(--color-error);
+  flex-shrink: 0;
+}
+
+.login-error-text {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  color: var(--color-on-error-container);
+}
+
+.driver-primary-button {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 20px;
+  margin-top: 4px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--color-brand-blue);
+  color: #FFFFFF;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.driver-primary-button:hover {
+  opacity: 0.94;
+}
+
+.driver-footer-note {
+  padding: 14px;
+  border-radius: 12px;
+  background-color: var(--color-surface-low);
+  border: 1px solid var(--color-outline-variant);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.footer-note-icon {
+  font-size: 18px;
+  color: var(--color-brand-blue);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.footer-note-text {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   Driver Permissions & Setup Page
+   ========================================================================== */
+
+.driver-setup-page {
+  width: 100%;
+  max-width: 390px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 24px 16px 32px;
+  background-color: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .driver-setup-page {
+    max-width: 540px;
+  }
+}
+
+.setup-top-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.setup-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.setup-step-label {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  color: var(--color-brand-blue);
+}
+
+.permission-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.permission-card {
+  padding: 16px;
+  border-radius: 16px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-outline-variant);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.permission-card.hardware {
+  background-color: var(--color-surface-low);
+}
+
+.permission-card-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.permission-card.hardware .permission-card-left {
+  align-items: center;
+}
+
+.permission-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.permission-icon-box.granted {
+  background-color: var(--color-active-container);
+  color: var(--color-active);
+}
+
+.permission-icon-box.pending {
+  background-color: var(--color-delayed-container);
+  color: var(--color-delayed);
+}
+
+.permission-icon-box.denied {
+  background-color: var(--color-error-container);
+  color: var(--color-error);
+}
+
+.permission-icon {
+  font-size: 20px;
+}
+
+.hardware-icon {
+  font-size: 22px;
+  color: var(--color-active);
+  flex-shrink: 0;
+}
+
+.permission-text-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.permission-title {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.permission-subtitle {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-muted);
+}
+
+.granted-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background-color: var(--color-active-container);
+  color: var(--color-on-active-container);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.granted-check-icon {
+  font-size: 13px;
+  color: var(--color-active);
+}
+
+.enable-permission-btn {
+  min-height: 40px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--color-brand-blue);
+  color: #FFFFFF;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.enable-permission-btn:hover {
+  opacity: 0.92;
+}
+
+.ready-status-text {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  color: var(--color-active);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Driver Dashboard & Navigation
+   ========================================================================== */
+
+.driver-dashboard-shell {
+  width: 100%;
+  max-width: 390px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+@media (min-width: 768px) {
+  .driver-dashboard-shell {
+    max-width: 540px;
+  }
+}
+
+.driver-dashboard-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 16px 24px;
+}
+
+/* Identity header */
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
+}
+
+.dashboard-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dashboard-logo {
+  width: 40px;
+  height: 32px;
+  object-fit: contain;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.dashboard-driver-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dashboard-driver-id {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.dashboard-driver-name {
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.1px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trip-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background-color: #F1F5F9;
+  color: var(--color-text-primary);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.trip-status-badge.active {
+  background-color: var(--color-active-container);
+  color: var(--color-on-active-container);
+}
+
+.trip-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #64748B;
+}
+
+.trip-status-badge.active .trip-status-dot {
+  background-color: var(--color-status-active);
+}
+
+/* Assigned trip card */
+.assigned-trip-card {
+  padding: 16px;
+  border-radius: 16px;
+  background-color: var(--color-surface-low);
+  border: 1px solid var(--color-outline-variant);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.assigned-trip-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.assigned-trip-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bus-id-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background-color: var(--color-brand-blue);
+  color: #FFFFFF;
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.route-code-text {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.vehicle-plate-text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.assigned-corridor-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.assigned-corridor-title {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.assigned-schedule-text {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.view-route-button {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-outline-variant);
+  color: var(--color-action-blue);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+}
+
+.view-route-button:hover {
+  border-color: var(--color-action-blue);
+}
+
+/* No Assigned Trip empty card */
+.no-trip-card {
+  padding: 24px;
+  border-radius: 16px;
+  background-color: var(--color-surface-low);
+  border: 1px dashed var(--color-outline-variant);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.no-trip-icon {
+  font-size: 32px;
+  color: #64748B;
+}
+
+.no-trip-title {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.no-trip-text {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-muted);
+}
+
+/* Prominent Start Trip CTA */
+.start-trip-button {
+  width: 100%;
+  min-height: 64px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--color-active);
+  color: #FFFFFF;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+}
+
+.start-trip-button.active {
+  background-color: var(--color-error);
+}
+
+.start-trip-icon {
+  font-size: 26px;
+  font-variation-settings: 'FILL' 1;
+}
+
+.start-trip-label {
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.1px;
+  font-weight: 600;
+}
+
+/* 3-Column Readiness Strip */
+.readiness-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px;
+  border-radius: 16px;
+  background-color: var(--color-surface-low);
+  border: 1px solid var(--color-outline-variant);
+}
+
+.readiness-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.readiness-col + .readiness-col {
+  border-left: 1px solid var(--color-outline-variant);
+  padding-left: 10px;
+}
+
+.readiness-label-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.readiness-icon {
+  font-size: 15px;
+  color: var(--color-active);
+}
+
+.readiness-label {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.readiness-value {
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+  color: var(--color-active);
+  font-variant-numeric: tabular-nums;
+}
+
+.readiness-value.neutral {
+  color: var(--color-text-primary);
+}
+
+/* Safety note & empty-state toggle */
+.safety-note-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.safety-note-text {
+  text-align: center;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.preview-toggle-pill {
+  min-height: 36px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 9999px;
+  background-color: #F1F5F9;
+  color: var(--color-action-blue);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+
+/* Sticky 4-Tab Driver Bottom Navigation */
+.driver-bottom-nav {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-outline-variant);
+  padding: 6px 8px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+}
+
+.driver-nav-item {
+  background: none;
+  border: none;
+  padding: 0;
+  min-height: 48px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-family: var(--font-sans);
+  color: var(--color-text-muted);
+}
+
+.driver-nav-item.active {
+  color: var(--color-action-blue);
+}
+
+.driver-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 12px;
+  border-radius: 9999px;
+}
+
+.driver-nav-item.active .driver-nav-pill {
+  background-color: var(--color-primary-container);
+}
+
+.driver-nav-icon {
+  font-size: 22px;
+}
+
+.driver-nav-item.active .driver-nav-icon {
+  font-variation-settings: 'FILL' 1;
+}
+
+.driver-nav-label {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Driver Assigned Bus & Route Page
+   ========================================================================== */
+
+.assigned-route-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+}
+
+.admin-locked-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background-color: #F1F5F9;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.route-summary-card {
+  padding: 16px;
+  border-radius: 16px;
+  background-color: var(--color-surface-low);
+  border: 1px solid var(--color-outline-variant);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.route-summary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.route-summary-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 8px;
+  background-color: var(--color-brand-blue);
+  color: #FFFFFF;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.route-summary-plate {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.route-summary-corridor {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.route-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-outline-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+.route-metric-label {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.route-metric-value {
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.route-map-preview {
+  height: 144px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--color-outline-variant);
+}
+
+.route-map-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.assigned-stops-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.assigned-stops-heading {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.stop-hairline-list {
+  border-top: 1px solid var(--color-outline-variant);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.stop-hairline-row {
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stop-hairline-row + .stop-hairline-row {
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.stop-hairline-name {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-primary);
+}
+
+.stop-hairline-time {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.route-trip-button {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--color-active);
+  color: #FFFFFF;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+}
+
+.route-trip-button.active {
+  background-color: var(--color-error);
+}
+
+/* ==========================================================================
+   Driver Start Trip Confirmation Page
+   ========================================================================== */
+
+.confirm-trip-backdrop {
+  width: 100%;
+  max-width: 390px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 16px;
+  background-color: #F1F5F9;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+@media (min-width: 768px) {
+  .confirm-trip-backdrop {
+    max-width: 540px;
+  }
+}
+
+.confirm-trip-sheet {
+  width: 100%;
+  padding: 20px;
+  border-radius: 24px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-outline-variant);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.confirm-trip-summary {
+  padding: 14px;
+  border-radius: 16px;
+  background-color: var(--color-surface-low);
+  border: 1px solid var(--color-outline-variant);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.confirm-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.confirm-summary-label {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.confirm-summary-value {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.confirm-summary-time {
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+  color: var(--color-brand-blue);
+  font-variant-numeric: tabular-nums;
+}
+
+.confirm-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.confirm-check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
+.confirm-check-row.ready {
+  background-color: var(--color-active-container);
+  color: var(--color-on-active-container);
+}
+
+.confirm-check-row.offline-allowed {
+  background-color: var(--color-delayed-container);
+  color: var(--color-on-delayed-container);
+}
+
+.confirm-check-title {
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+}
+
+.confirm-check-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+
+.confirm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.confirm-start-button {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--color-active);
+  color: #FFFFFF;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.confirm-cancel-button {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 12px;
+  background-color: var(--color-surface-low);
+  border: 1px solid var(--color-outline-variant);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Driver Active Trip Dashboard Page
+   ========================================================================== */
+
+.active-trip-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+}
+
+.active-trip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+}
+
+.active-trip-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background-color: var(--color-active);
+  color: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+}
+
+.active-trip-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: #FFFFFF;
+}
+
+.active-trip-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.active-route-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background-color: #2563EB;
+  color: #FFFFFF;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.active-trip-timer {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* Glanceable Next Stop Banner */
+.next-stop-banner {
+  padding: 16px;
+  border-radius: 16px;
+  background-color: var(--color-brand-blue);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+.next-stop-left {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.next-stop-eyebrow {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.next-stop-name {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.next-stop-corridor {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  opacity: 0.9;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.next-stop-distance {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.distance-number {
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+}
+
+.distance-unit {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+/* Active Trip Map */
+.active-map-card {
+  position: relative;
+  height: 176px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--color-outline-variant);
+}
+
+.synced-time-pill {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-outline-variant);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Trip Progress Bar */
+.active-progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: #E2E8F0;
+  overflow: hidden;
+}
+
+.active-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background-color: #2563EB;
+}
+
+/* 3-Pill Auto-Telemetry Strip */
+.telemetry-pills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.telemetry-pill-btn {
+  padding: 10px 8px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.telemetry-pill-btn.good {
+  background-color: var(--color-active-container);
+  color: var(--color-on-active-container);
+}
+
+.telemetry-pill-btn.neutral {
+  background-color: #F1F5F9;
+  color: var(--color-text-primary);
+}
+
+/* Prominent Red END TRIP Button */
+.end-trip-button {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--color-error);
+  color: #FFFFFF;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Driver Route & Trip Progress Page
+   ========================================================================== */
+
+.progress-header-card {
+  padding: 16px;
+  border-radius: 16px;
+  background-color: var(--color-brand-blue);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.progress-header-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.progress-header-title {
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.1px;
+  font-weight: 600;
+}
+
+.progress-ring-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-map-preview {
+  height: 128px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--color-outline-variant);
+}
+
+.trip-timeline-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.trip-timeline-row {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.trip-marker-col {
+  width: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.trip-dot-completed {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background-color: var(--color-active);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.trip-dot-current {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background-color: var(--color-action-blue);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+  flex-shrink: 0;
+}
+
+.trip-dot-next {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 9999px;
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-action-blue);
+  flex-shrink: 0;
+}
+
+.trip-dot-upcoming {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 9999px;
+  background-color: var(--color-surface);
+  border: 2px solid #64748B;
+  flex-shrink: 0;
+}
+
+.trip-connector {
+  width: 2px;
+  flex: 1;
+  min-height: 24px;
+  background-color: var(--color-outline-variant);
+}
+
+.trip-connector.green {
+  background-color: var(--color-active);
+}
+
+.trip-connector.blue {
+  background-color: var(--color-action-blue);
+}
+
+.trip-row-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 0 16px;
+}
+
+.trip-row-content.last {
+  padding-bottom: 0;
+}
+
+.trip-current-box {
+  flex: 1;
+  margin-bottom: 16px;
+  padding: 12px;
+  border-radius: 12px;
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.trip-current-title {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.trip-stop-muted {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-muted);
+}
+
+.trip-stop-next {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.trip-time-green {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--color-active);
+  font-variant-numeric: tabular-nums;
+}
+
+.trip-time-muted {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Driver End Trip Confirmation Page
+   ========================================================================== */
+
+.end-eyebrow-label {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  color: var(--color-error);
+}
+
+.end-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background-color: var(--color-surface-low);
+  border: 1px solid var(--color-outline-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+.end-stat-label {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.end-stat-label.green {
+  color: var(--color-active);
+}
+
+.end-stat-label.amber {
+  color: var(--color-delayed);
+}
+
+.end-stat-value {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.end-stat-value.green {
+  color: var(--color-active);
+}
+
+.end-stat-value.amber {
+  color: var(--color-delayed);
+}
+
+.offline-preservation-notice {
+  padding: 12px;
+  border-radius: 12px;
+  background-color: var(--color-delayed-container);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.notice-info-icon {
+  font-size: 18px;
+  color: var(--color-delayed);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.notice-info-text {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-on-delayed-container);
+}
+
+.confirm-end-button {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--color-error);
+  color: #FFFFFF;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Driver Trip Completion Summary Page
+   ========================================================================== */
+
+.completion-page {
+  width: 100%;
+  max-width: 390px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 32px 16px;
+  background-color: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .completion-page {
+    max-width: 540px;
+  }
+}
+
+.completion-top-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.completion-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.completion-icon-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 9999px;
+  background-color: var(--color-active-container);
+  color: var(--color-active);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.completion-metrics-list {
+  border-top: 1px solid var(--color-outline-variant);
+  border-bottom: 1px solid var(--color-outline-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+.completion-metric-row {
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.completion-metric-row + .completion-metric-row {
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.completion-metric-label {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.completion-metric-value {
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.completion-metric-value.green {
+  color: var(--color-active);
+}
+
+.completion-metric-value.amber {
+  color: var(--color-delayed);
+}
+
+.completion-warning-card {
+  padding: 16px;
+  border-radius: 12px;
+  background-color: var(--color-delayed-container);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.return-dashboard-button {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--color-action-blue);
+  color: #FFFFFF;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+/* ==========================================================================
+   Driver Profile Page
+   ========================================================================== */
+
+.profile-identity-card {
+  padding: 16px;
+  border-radius: 16px;
+  background-color: var(--color-surface-low);
+  border: 1px solid var(--color-outline-variant);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.profile-avatar-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  background-color: var(--color-brand-blue);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+}
+
+.profile-name-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-driver-name {
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.1px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.profile-driver-id {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.profile-operator-value {
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+  color: var(--color-action-blue);
+}
+
+.logout-button {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 20px;
+  border-radius: 12px;
+  background-color: var(--color-error-container);
+  color: var(--color-on-error-container);
+  border: 1px solid var(--color-error);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+}
+
+/* Temporary placeholder shown after splash until the next driver page is added */
+.next-page-placeholder {
+  position: relative;
+  z-index: 10;
+  margin: auto 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.next-page-title {
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+  color: var(--color-brand-blue);
+}
+
+.next-page-description {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-muted);
+}
