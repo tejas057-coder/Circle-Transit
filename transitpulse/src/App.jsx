@@ -11,6 +11,7 @@ import ActiveTripDashboard from "./pages/driver/ActiveTripDashboard";
 import RouteProgress from "./pages/driver/RouteProgress";
 import EndTripConfirmation from "./pages/driver/EndTripConfirmation";
 import CompletionSummary from "./pages/driver/CompletionSummary";
+import Profile from "./pages/driver/Profile";
 
 function App() {
   const [pathname, setPathname] = useState(() => window.location.pathname);
@@ -56,6 +57,9 @@ if (pathname === "/driver/end-trip") {
 }
 if (pathname === "/driver/completion-summary") {
   return <CompletionSummary />;
+}
+if (pathname === "/driver/profile") {
+  return <Profile />;
 }
   const popular = [
     "Morris College T-Point",
