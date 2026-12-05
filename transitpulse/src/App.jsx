@@ -6,6 +6,7 @@ import Login from "./pages/driver/Login";
 import PermissionsSetup from "./pages/driver/PermissionsSetup";
 import Dashboard from "./pages/driver/Dashboard";
 import AssignedRoute from "./pages/driver/AssignedRoute";
+import StartTripConfirmation from "./pages/driver/StartTripConfirmation";
 
 function App() {
   const [pathname, setPathname] = useState(() => window.location.pathname);
@@ -36,6 +37,9 @@ if (pathname === "/driver/dashboard") {
 }
 if (pathname === "/driver/assigned-route") {
   return <AssignedRoute />;
+}
+if (pathname === "/driver/start-trip") {
+  return <StartTripConfirmation />;
 }
 
   const popular = [
