@@ -1,7 +1,8 @@
+import transitLogo from '../assets/transitpulse-logo.png';
+
 /* Shared constants and simple mock data for the Passenger app */
 
-export const TRANSIT_LOGO_URL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrDLYTTU3XZvg8IcNa2EWELV9RtMw6ETAyvItcUgr4R3rS4_AzQ7uOwa_yxXuyiMa21OZjvhwQZcOg5ov_5xGc4i-RdBAPEpEAAtGCVjM1KMxRLlaZnX_HPZrF9yW0Lw8wDWRmQAiClZt-K5IRNuNnQj1yGtZgxEG4LgdjvdRpFUlhznvIklSoYYMnSOhyfgoC_5udK3H190NcN9eprtjPRJCQv7NIgPeu2bXoCvXs-arU_CAWT5A4WW5qo';
+export const TRANSIT_LOGO_URL = transitLogo;
 
 export const MANUAL_NAGPUR_STOPS = [
   'Liberty Chowk',
