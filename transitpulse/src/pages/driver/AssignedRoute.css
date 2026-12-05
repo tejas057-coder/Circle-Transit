@@ -1,0 +1,218 @@
+/* Scoped styles and design tokens for Driver Assigned Route Screen (preserved from Driver/driver_5._assigned_bus_route/code.html) */
+
+/* Isolate Driver Assigned Route from global starter rules in index.css when mounted inside #root */
+html:root:has(.driver-assigned-route-page) {
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0px;
+  color-scheme: light;
+  color: #0f172a;
+  background-color: #ffffff;
+}
+
+body:has(.driver-assigned-route-page) {
+  margin: 0;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: "Inter", sans-serif;
+}
+
+html #root:has(.driver-assigned-route-page) {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  text-align: left;
+  border-inline: 0;
+  min-height: 100vh;
+  display: block;
+}
+
+.driver-assigned-route-page {
+  width: 100%;
+  min-height: 100vh;
+  text-align: left;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root .driver-assigned-route-page h1,
+#root .driver-assigned-route-page h2,
+#root .driver-assigned-route-page p,
+.driver-assigned-route-page h1,
+.driver-assigned-route-page h2,
+.driver-assigned-route-page p {
+  margin: 0;
+}
+
+.driver-assigned-route-page button {
+  cursor: pointer;
+}
+
+.driver-assigned-route-page nav a {
+  text-decoration: none;
+}
+
+@media (max-width: 639px) {
+  .driver-assigned-route-page .driver-assigned-route-main {
+    min-height: 100dvh;
+  }
+}
+
+/* Custom Tailwind theme color tokens */
+.driver-assigned-route-page .bg-light-background {
+  background-color: #ffffff;
+}
+
+.driver-assigned-route-page .text-light-on-background {
+  color: #0f172a;
+}
+
+.driver-assigned-route-page .bg-light-surface {
+  background-color: #ffffff;
+}
+
+.driver-assigned-route-page .bg-light-surface-container {
+  background-color: #f1f5f9;
+}
+
+.driver-assigned-route-page .bg-light-surface-container-low {
+  background-color: #f8fafc;
+}
+
+.driver-assigned-route-page .bg-light-surface-container-lowest {
+  background-color: #ffffff;
+}
+
+#root .driver-assigned-route-page .text-light-on-surface,
+.driver-assigned-route-page .text-light-on-surface {
+  color: #0f172a;
+}
+
+.driver-assigned-route-page .text-light-on-surface-variant {
+  color: #475569;
+}
+
+.driver-assigned-route-page .border-light-outline-variant {
+  border-color: #cbd5e1;
+}
+
+.driver-assigned-route-page .divide-light-outline-variant > :not([hidden]) ~ :not([hidden]) {
+  border-color: #cbd5e1;
+}
+
+.driver-assigned-route-page .bg-light-primary {
+  background-color: #0f2d6b;
+}
+
+.driver-assigned-route-page .text-light-on-primary {
+  color: #ffffff;
+}
+
+.driver-assigned-route-page .bg-light-primary-container {
+  background-color: #dbeafe;
+}
+
+.driver-assigned-route-page .text-action-blue {
+  color: #1d4ed8;
+}
+
+.driver-assigned-route-page .bg-light-active {
+  background-color: #15803d;
+}
+
+.driver-assigned-route-page .text-light-on-active {
+  color: #ffffff;
+}
+
+/* Custom Tailwind theme border-radius tokens */
+.driver-assigned-route-page .rounded-sm {
+  border-radius: 8px;
+}
+
+.driver-assigned-route-page .rounded-md {
+  border-radius: 12px;
+}
+
+.driver-assigned-route-page .rounded-lg {
+  border-radius: 16px;
+}
+
+.driver-assigned-route-page .rounded-full {
+  border-radius: 9999px;
+}
+
+/* Custom Tailwind theme typography tokens */
+#root .driver-assigned-route-page .font-body,
+#root .driver-assigned-route-page .font-label,
+#root .driver-assigned-route-page .font-title,
+#root .driver-assigned-route-page .font-headline,
+.driver-assigned-route-page .font-body,
+.driver-assigned-route-page .font-label,
+.driver-assigned-route-page .font-title,
+.driver-assigned-route-page .font-headline {
+  font-family: "Inter", sans-serif;
+}
+
+.driver-assigned-route-page .font-mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+#root .driver-assigned-route-page .text-headline-lg,
+.driver-assigned-route-page .text-headline-lg {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+}
+
+#root .driver-assigned-route-page .text-title-md,
+.driver-assigned-route-page .text-title-md {
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+.driver-assigned-route-page .text-body-md {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.driver-assigned-route-page .text-label-lg {
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+}
+
+.driver-assigned-route-page .text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+
+.driver-assigned-route-page .text-mono-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+
+/* Original inline styles from code.html */
+.driver-assigned-route-page .material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}

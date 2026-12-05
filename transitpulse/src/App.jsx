@@ -5,6 +5,7 @@ import Splash from "./pages/driver/Splash";
 import Login from "./pages/driver/Login";
 import PermissionsSetup from "./pages/driver/PermissionsSetup";
 import Dashboard from "./pages/driver/Dashboard";
+import AssignedRoute from "./pages/driver/AssignedRoute";
 
 function App() {
   const [pathname, setPathname] = useState(() => window.location.pathname);
@@ -32,6 +33,9 @@ if (pathname === "/driver/permissions") {
 }
 if (pathname === "/driver/dashboard") {
   return <Dashboard />;
+}
+if (pathname === "/driver/assigned-route") {
+  return <AssignedRoute />;
 }
 
   const popular = [
