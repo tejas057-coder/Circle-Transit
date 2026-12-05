@@ -8,6 +8,7 @@ import Dashboard from "./pages/driver/Dashboard";
 import AssignedRoute from "./pages/driver/AssignedRoute";
 import StartTripConfirmation from "./pages/driver/StartTripConfirmation";
 import ActiveTripDashboard from "./pages/driver/ActiveTripDashboard";
+import RouteProgress from "./pages/driver/RouteProgress";
 
 function App() {
   const [pathname, setPathname] = useState(() => window.location.pathname);
@@ -45,7 +46,9 @@ if (pathname === "/driver/start-trip") {
 if (pathname === "/driver/active-trip") {
   return <ActiveTripDashboard />;
 }
-
+if (pathname === "/driver/route-progress") {
+  return <RouteProgress />;
+}
   const popular = [
     "Morris College T-Point",
     "Jamtha",

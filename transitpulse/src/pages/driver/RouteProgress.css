@@ -1,0 +1,217 @@
+/* Scoped styles and design tokens for Driver Route & Trip Progress Screen (preserved from Driver/driver_11._route_trip_progress/code.html) */
+
+/* Isolate Driver Route Progress from global starter rules in index.css when mounted inside #root */
+html:root:has(.driver-route-progress-page) {
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0px;
+  color-scheme: light;
+  color: #0f172a;
+  background-color: #ffffff;
+}
+
+body:has(.driver-route-progress-page) {
+  margin: 0;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: "Inter", sans-serif;
+}
+
+html #root:has(.driver-route-progress-page) {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  text-align: left;
+  border-inline: 0;
+  min-height: 100vh;
+  display: block;
+}
+
+.driver-route-progress-page {
+  width: 100%;
+  min-height: 100vh;
+  text-align: left;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root .driver-route-progress-page h1,
+#root .driver-route-progress-page p,
+.driver-route-progress-page h1,
+.driver-route-progress-page p {
+  margin: 0;
+}
+
+#root .driver-route-progress-page h1.font-title {
+  color: inherit;
+}
+
+.driver-route-progress-page nav a {
+  text-decoration: none;
+}
+
+@media (max-width: 639px) {
+  .driver-route-progress-page .driver-route-progress-main {
+    min-height: 100dvh;
+  }
+}
+
+/* Custom Tailwind theme color tokens */
+.driver-route-progress-page .bg-light-background {
+  background-color: #ffffff;
+}
+
+.driver-route-progress-page .text-light-on-background {
+  color: #0f172a;
+}
+
+.driver-route-progress-page .bg-light-surface {
+  background-color: #ffffff;
+}
+
+.driver-route-progress-page .bg-light-surface-container-lowest {
+  background-color: #ffffff;
+}
+
+.driver-route-progress-page .bg-light-primary {
+  background-color: #0f2d6b;
+}
+
+.driver-route-progress-page .text-light-on-primary {
+  color: #ffffff;
+}
+
+.driver-route-progress-page .border-light-on-primary\/30 {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.driver-route-progress-page .border-t-light-on-primary {
+  border-top-color: #ffffff;
+}
+
+.driver-route-progress-page .bg-light-primary-container {
+  background-color: #dbeafe;
+}
+
+.driver-route-progress-page .text-light-on-primary-container {
+  color: #0f2d6b;
+}
+
+.driver-route-progress-page .border-light-outline-variant {
+  border-color: #cbd5e1;
+}
+
+.driver-route-progress-page .bg-light-outline-variant {
+  background-color: #cbd5e1;
+}
+
+.driver-route-progress-page .border-light-outline {
+  border-color: #64748b;
+}
+
+.driver-route-progress-page .bg-light-active {
+  background-color: #15803d;
+}
+
+.driver-route-progress-page .text-light-on-active {
+  color: #ffffff;
+}
+
+.driver-route-progress-page .text-light-active {
+  color: #15803d;
+}
+
+.driver-route-progress-page .bg-action-blue {
+  background-color: #1d4ed8;
+}
+
+.driver-route-progress-page .border-action-blue {
+  border-color: #1d4ed8;
+}
+
+.driver-route-progress-page .text-action-blue {
+  color: #1d4ed8;
+}
+
+.driver-route-progress-page .text-light-on-surface {
+  color: #0f172a;
+}
+
+.driver-route-progress-page .text-light-on-surface-variant {
+  color: #475569;
+}
+
+/* Custom Tailwind theme border-radius tokens */
+.driver-route-progress-page .rounded-md {
+  border-radius: 12px;
+}
+
+.driver-route-progress-page .rounded-lg {
+  border-radius: 16px;
+}
+
+.driver-route-progress-page .rounded-full {
+  border-radius: 9999px;
+}
+
+/* Custom Tailwind theme typography tokens */
+#root .driver-route-progress-page .font-body,
+#root .driver-route-progress-page .font-label,
+#root .driver-route-progress-page .font-title,
+.driver-route-progress-page .font-body,
+.driver-route-progress-page .font-label,
+.driver-route-progress-page .font-title {
+  font-family: "Inter", sans-serif;
+}
+
+#root .driver-route-progress-page .text-title-lg,
+.driver-route-progress-page .text-title-lg {
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.1px;
+  font-weight: 600;
+}
+
+.driver-route-progress-page .text-title-md {
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+.driver-route-progress-page .text-body-md {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.driver-route-progress-page .text-label-lg {
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+}
+
+.driver-route-progress-page .text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+
+/* Original inline styles from code.html */
+.driver-route-progress-page .material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
