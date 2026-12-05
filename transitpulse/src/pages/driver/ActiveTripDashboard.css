@@ -1,0 +1,230 @@
+/* Scoped styles and design tokens for Driver Active Trip Dashboard Screen (preserved from Driver/driver_7._active_trip_dashboard/code.html) */
+
+/* Isolate Driver Active Trip Dashboard from global starter rules in index.css when mounted inside #root */
+html:root:has(.driver-active-trip-page) {
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0px;
+  color-scheme: light;
+  color: #0f172a;
+  background-color: #ffffff;
+}
+
+body:has(.driver-active-trip-page) {
+  margin: 0;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: "Inter", sans-serif;
+}
+
+html #root:has(.driver-active-trip-page) {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  text-align: left;
+  border-inline: 0;
+  min-height: 100vh;
+  display: block;
+}
+
+.driver-active-trip-page {
+  width: 100%;
+  min-height: 100vh;
+  text-align: left;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root .driver-active-trip-page h1,
+#root .driver-active-trip-page p,
+.driver-active-trip-page h1,
+.driver-active-trip-page p {
+  margin: 0;
+}
+
+#root .driver-active-trip-page h1.font-headline {
+  color: inherit;
+}
+
+.driver-active-trip-page a {
+  text-decoration: none;
+}
+
+@media (max-width: 639px) {
+  .driver-active-trip-page .driver-active-trip-main {
+    min-height: 100dvh;
+  }
+}
+
+/* Custom Tailwind theme color tokens */
+.driver-active-trip-page .bg-light-background {
+  background-color: #ffffff;
+}
+
+.driver-active-trip-page .text-light-on-background {
+  color: #0f172a;
+}
+
+.driver-active-trip-page .bg-light-surface {
+  background-color: #ffffff;
+}
+
+.driver-active-trip-page .bg-light-surface-container {
+  background-color: #f1f5f9;
+}
+
+.driver-active-trip-page .bg-light-surface-container-high {
+  background-color: #e2e8f0;
+}
+
+.driver-active-trip-page .bg-light-surface-container-lowest {
+  background-color: #ffffff;
+}
+
+.driver-active-trip-page .border-light-outline-variant {
+  border-color: #cbd5e1;
+}
+
+.driver-active-trip-page .bg-light-active {
+  background-color: #15803d;
+}
+
+.driver-active-trip-page .text-light-on-active {
+  color: #ffffff;
+}
+
+.driver-active-trip-page .bg-light-active-container {
+  background-color: #dcfce7;
+}
+
+.driver-active-trip-page .text-light-on-active-container {
+  color: #14532d;
+}
+
+.driver-active-trip-page .bg-route-1 {
+  background-color: #2563eb;
+}
+
+.driver-active-trip-page .bg-light-primary {
+  background-color: #0f2d6b;
+}
+
+.driver-active-trip-page .text-light-on-primary {
+  color: #ffffff;
+}
+
+.driver-active-trip-page .bg-light-primary-container {
+  background-color: #dbeafe;
+}
+
+.driver-active-trip-page .text-light-on-surface {
+  color: #0f172a;
+}
+
+.driver-active-trip-page .text-light-on-surface-variant {
+  color: #475569;
+}
+
+.driver-active-trip-page .text-action-blue {
+  color: #1d4ed8;
+}
+
+.driver-active-trip-page .bg-light-error {
+  background-color: #dc2626;
+}
+
+.driver-active-trip-page .text-light-on-error {
+  color: #ffffff;
+}
+
+/* Custom Tailwind theme border-radius tokens */
+.driver-active-trip-page .rounded-sm {
+  border-radius: 8px;
+}
+
+.driver-active-trip-page .rounded-md {
+  border-radius: 12px;
+}
+
+.driver-active-trip-page .rounded-lg {
+  border-radius: 16px;
+}
+
+.driver-active-trip-page .rounded-full {
+  border-radius: 9999px;
+}
+
+/* Custom Tailwind theme typography tokens */
+#root .driver-active-trip-page .font-body,
+#root .driver-active-trip-page .font-label,
+#root .driver-active-trip-page .font-title,
+#root .driver-active-trip-page .font-headline,
+#root .driver-active-trip-page .font-eta,
+.driver-active-trip-page .font-body,
+.driver-active-trip-page .font-label,
+.driver-active-trip-page .font-title,
+.driver-active-trip-page .font-headline,
+.driver-active-trip-page .font-eta {
+  font-family: "Inter", sans-serif;
+}
+
+#root .driver-active-trip-page .text-headline-lg,
+.driver-active-trip-page .text-headline-lg {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+}
+
+#root .driver-active-trip-page .text-light-on-primary,
+.driver-active-trip-page .text-light-on-primary {
+  color: #ffffff;
+}
+
+.driver-active-trip-page .text-eta-lg {
+  font-size: 32px;
+  line-height: 36px;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+}
+
+.driver-active-trip-page .leading-none {
+  line-height: 1;
+}
+
+.driver-active-trip-page .text-title-md {
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+.driver-active-trip-page .text-label-lg {
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+}
+
+.driver-active-trip-page .text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+
+/* Original inline styles from code.html */
+.driver-active-trip-page .material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
