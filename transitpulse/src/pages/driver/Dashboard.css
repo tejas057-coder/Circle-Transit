@@ -1,0 +1,234 @@
+/* Scoped styles and design tokens for Driver Dashboard Screen (preserved from Driver/driver_4._dashboard/code.html) */
+
+/* Isolate Driver Dashboard from global starter rules in index.css when mounted inside #root */
+html:root:has(.driver-dashboard-page) {
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0px;
+  color-scheme: light;
+  color: #0f172a;
+  background-color: #ffffff;
+}
+
+body:has(.driver-dashboard-page) {
+  margin: 0;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: "Inter", sans-serif;
+}
+
+html #root:has(.driver-dashboard-page) {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  text-align: left;
+  border-inline: 0;
+  min-height: 100vh;
+  display: block;
+}
+
+.driver-dashboard-page {
+  width: 100%;
+  min-height: 100vh;
+  text-align: left;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root .driver-dashboard-page h1,
+#root .driver-dashboard-page h2,
+#root .driver-dashboard-page p,
+.driver-dashboard-page h1,
+.driver-dashboard-page h2,
+.driver-dashboard-page p {
+  margin: 0;
+}
+
+.driver-dashboard-page button {
+  cursor: pointer;
+}
+
+.driver-dashboard-page nav a {
+  text-decoration: none;
+}
+
+@media (max-width: 639px) {
+  .driver-dashboard-page .driver-dashboard-main {
+    min-height: 100dvh;
+  }
+}
+
+/* Custom Tailwind theme color tokens */
+.driver-dashboard-page .bg-light-background {
+  background-color: #ffffff;
+}
+
+.driver-dashboard-page .text-light-on-background {
+  color: #0f172a;
+}
+
+.driver-dashboard-page .bg-light-surface {
+  background-color: #ffffff;
+}
+
+.driver-dashboard-page .bg-light-surface-container {
+  background-color: #f1f5f9;
+}
+
+.driver-dashboard-page .bg-light-surface-container-low {
+  background-color: #f8fafc;
+}
+
+.driver-dashboard-page .bg-light-surface-container-lowest {
+  background-color: #ffffff;
+}
+
+#root .driver-dashboard-page .text-light-on-surface,
+.driver-dashboard-page .text-light-on-surface {
+  color: #0f172a;
+}
+
+.driver-dashboard-page .text-light-on-surface-variant {
+  color: #475569;
+}
+
+.driver-dashboard-page .bg-light-outline {
+  background-color: #64748b;
+}
+
+.driver-dashboard-page .text-light-outline {
+  color: #64748b;
+}
+
+.driver-dashboard-page .border-light-outline-variant {
+  border-color: #cbd5e1;
+}
+
+.driver-dashboard-page .bg-light-primary {
+  background-color: #0f2d6b;
+}
+
+.driver-dashboard-page .text-light-on-primary {
+  color: #ffffff;
+}
+
+.driver-dashboard-page .bg-light-primary-container {
+  background-color: #dbeafe;
+}
+
+.driver-dashboard-page .text-action-blue {
+  color: #1d4ed8;
+}
+
+.driver-dashboard-page .bg-light-active {
+  background-color: #15803d;
+}
+
+.driver-dashboard-page .text-light-on-active {
+  color: #ffffff;
+}
+
+.driver-dashboard-page .text-light-active {
+  color: #15803d;
+}
+
+/* Custom Tailwind theme border-radius tokens */
+.driver-dashboard-page .rounded-sm {
+  border-radius: 8px;
+}
+
+.driver-dashboard-page .rounded-md {
+  border-radius: 12px;
+}
+
+.driver-dashboard-page .rounded-lg {
+  border-radius: 16px;
+}
+
+.driver-dashboard-page .rounded-full {
+  border-radius: 9999px;
+}
+
+/* Custom Tailwind theme typography tokens */
+#root .driver-dashboard-page .font-body,
+#root .driver-dashboard-page .font-label,
+#root .driver-dashboard-page .font-title,
+#root .driver-dashboard-page .font-headline,
+.driver-dashboard-page .font-body,
+.driver-dashboard-page .font-label,
+.driver-dashboard-page .font-title,
+.driver-dashboard-page .font-headline {
+  font-family: "Inter", sans-serif;
+}
+
+.driver-dashboard-page .font-mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+#root .driver-dashboard-page .text-headline-lg,
+.driver-dashboard-page .text-headline-lg {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+}
+
+#root .driver-dashboard-page .text-title-lg,
+.driver-dashboard-page .text-title-lg {
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.1px;
+  font-weight: 600;
+}
+
+#root .driver-dashboard-page .text-title-md,
+.driver-dashboard-page .text-title-md {
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+.driver-dashboard-page .text-body-md {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.driver-dashboard-page .text-label-lg {
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+}
+
+.driver-dashboard-page .text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+
+.driver-dashboard-page .text-mono-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+
+/* Original inline styles from code.html */
+.driver-dashboard-page .material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
