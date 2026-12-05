@@ -1,0 +1,210 @@
+/* Scoped styles and design tokens for Driver Permissions Setup Screen (preserved from Driver/driver_3._permissions_setup/code.html) */
+
+/* Isolate Driver Permissions Setup from global starter rules in index.css when mounted inside #root */
+html:root:has(.driver-permissions-page) {
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0px;
+  color-scheme: light;
+  color: #0f172a;
+  background-color: #ffffff;
+}
+
+body:has(.driver-permissions-page) {
+  margin: 0;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: "Inter", sans-serif;
+}
+
+html #root:has(.driver-permissions-page) {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  text-align: left;
+  border-inline: 0;
+  min-height: 100vh;
+  display: block;
+}
+
+.driver-permissions-page {
+  width: 100%;
+  min-height: 100vh;
+  text-align: left;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root .driver-permissions-page h1,
+#root .driver-permissions-page p,
+.driver-permissions-page h1,
+.driver-permissions-page p {
+  margin: 0;
+}
+
+.driver-permissions-page button {
+  cursor: pointer;
+}
+
+@media (max-width: 639px) {
+  .driver-permissions-page .driver-permissions-main {
+    min-height: 100dvh;
+  }
+}
+
+/* Custom Tailwind theme color tokens */
+.driver-permissions-page .bg-light-background {
+  background-color: #ffffff;
+}
+
+.driver-permissions-page .text-light-on-background {
+  color: #0f172a;
+}
+
+.driver-permissions-page .bg-light-surface {
+  background-color: #ffffff;
+}
+
+.driver-permissions-page .text-light-primary {
+  color: #0f2d6b;
+}
+
+.driver-permissions-page .bg-light-primary {
+  background-color: #0f2d6b;
+}
+
+.driver-permissions-page .text-light-on-primary {
+  color: #ffffff;
+}
+
+#root .driver-permissions-page .text-light-on-surface,
+.driver-permissions-page .text-light-on-surface {
+  color: #0f172a;
+}
+
+.driver-permissions-page .text-light-on-surface-variant {
+  color: #475569;
+}
+
+.driver-permissions-page .bg-light-surface-container-lowest {
+  background-color: #ffffff;
+}
+
+.driver-permissions-page .bg-light-surface-container-low {
+  background-color: #f8fafc;
+}
+
+.driver-permissions-page .border-light-outline-variant {
+  border-color: #cbd5e1;
+}
+
+.driver-permissions-page .bg-light-active-container {
+  background-color: #dcfce7;
+}
+
+.driver-permissions-page .text-light-active {
+  color: #15803d;
+}
+
+.driver-permissions-page .text-light-on-active-container {
+  color: #14532d;
+}
+
+.driver-permissions-page .bg-light-delayed-container {
+  background-color: #fef3c7;
+}
+
+.driver-permissions-page .text-light-delayed {
+  color: #b45309;
+}
+
+/* Custom Tailwind theme border-radius tokens */
+.driver-permissions-page .rounded-md {
+  border-radius: 12px;
+}
+
+.driver-permissions-page .rounded-lg {
+  border-radius: 16px;
+}
+
+.driver-permissions-page .rounded-full {
+  border-radius: 9999px;
+}
+
+/* Custom Tailwind theme spacing tokens */
+.driver-permissions-page .px-page-margin {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.driver-permissions-page .gap-gutter-lg {
+  gap: 16px;
+}
+
+.driver-permissions-page .gap-gutter-sm {
+  gap: 8px;
+}
+
+/* Custom Tailwind theme typography tokens */
+#root .driver-permissions-page .font-body,
+#root .driver-permissions-page .font-label,
+#root .driver-permissions-page .font-headline,
+#root .driver-permissions-page .font-title,
+.driver-permissions-page .font-body,
+.driver-permissions-page .font-label,
+.driver-permissions-page .font-headline,
+.driver-permissions-page .font-title {
+  font-family: "Inter", sans-serif;
+}
+
+#root .driver-permissions-page .text-headline-lg,
+.driver-permissions-page .text-headline-lg {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+}
+
+.driver-permissions-page .text-title-md {
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+.driver-permissions-page .text-body-md {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.driver-permissions-page .text-label-lg {
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+}
+
+.driver-permissions-page .text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+
+/* Original inline styles from code.html */
+.driver-permissions-page .material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}

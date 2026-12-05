@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import "./App.css";
 import Splash from "./pages/driver/Splash";
 import Login from "./pages/driver/Login";
+import Login from "./pages/driver/PermissionsSetup";
 
 function App() {
   const [pathname, setPathname] = useState(() => window.location.pathname);
@@ -24,6 +25,9 @@ function App() {
 
 if (pathname === "/driver/login") {
   return <Login />;
+}
+if (pathname === "/driver/permissions") {
+  return <PermissionsSetup />;
 }
 
   const popular = [
