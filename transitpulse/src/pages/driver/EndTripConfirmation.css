@@ -1,0 +1,192 @@
+/* Scoped styles and design tokens for Driver End Trip Confirmation Screen (preserved from Driver/driver_12._end_trip_confirmation/code.html) */
+
+/* Isolate Driver End Trip Confirmation from global starter rules in index.css when mounted inside #root */
+html:root:has(.driver-end-trip-page) {
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0px;
+  color-scheme: light;
+  color: #0f172a;
+  background-color: #ffffff;
+}
+
+body:has(.driver-end-trip-page) {
+  margin: 0;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: "Inter", sans-serif;
+}
+
+html #root:has(.driver-end-trip-page) {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  text-align: left;
+  border-inline: 0;
+  min-height: 100vh;
+  display: block;
+}
+
+.driver-end-trip-page {
+  width: 100%;
+  min-height: 100vh;
+  text-align: left;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root .driver-end-trip-page h1,
+#root .driver-end-trip-page p,
+.driver-end-trip-page h1,
+.driver-end-trip-page p {
+  margin: 0;
+}
+
+.driver-end-trip-page button {
+  cursor: pointer;
+}
+
+@media (max-width: 639px) {
+  .driver-end-trip-page .driver-end-trip-main {
+    min-height: 100dvh;
+  }
+}
+
+/* Custom Tailwind theme color tokens */
+.driver-end-trip-page .bg-light-background {
+  background-color: #ffffff;
+}
+
+.driver-end-trip-page .text-light-on-background {
+  color: #0f172a;
+}
+
+.driver-end-trip-page .bg-light-surface-container {
+  background-color: #f1f5f9;
+}
+
+.driver-end-trip-page .bg-light-surface-container-lowest {
+  background-color: #ffffff;
+}
+
+.driver-end-trip-page .bg-light-surface-container-low {
+  background-color: #f8fafc;
+}
+
+.driver-end-trip-page .border-light-outline-variant {
+  border-color: #cbd5e1;
+}
+
+.driver-end-trip-page .text-light-error {
+  color: #dc2626;
+}
+
+.driver-end-trip-page .bg-light-error {
+  background-color: #dc2626;
+}
+
+.driver-end-trip-page .text-light-on-error {
+  color: #ffffff;
+}
+
+#root .driver-end-trip-page .text-light-on-surface,
+.driver-end-trip-page .text-light-on-surface {
+  color: #0f172a;
+}
+
+.driver-end-trip-page .text-light-on-surface-variant {
+  color: #475569;
+}
+
+.driver-end-trip-page .text-light-active {
+  color: #15803d;
+}
+
+.driver-end-trip-page .text-light-delayed {
+  color: #b45309;
+}
+
+.driver-end-trip-page .bg-light-delayed-container {
+  background-color: #fef3c7;
+}
+
+.driver-end-trip-page .text-light-on-delayed-container {
+  color: #78350f;
+}
+
+/* Custom Tailwind theme border-radius tokens */
+.driver-end-trip-page .rounded-md {
+  border-radius: 12px;
+}
+
+.driver-end-trip-page .rounded-lg {
+  border-radius: 16px;
+}
+
+.driver-end-trip-page .rounded-xl {
+  border-radius: 24px;
+}
+
+/* Custom Tailwind theme typography tokens */
+#root .driver-end-trip-page .font-body,
+#root .driver-end-trip-page .font-label,
+#root .driver-end-trip-page .font-headline,
+#root .driver-end-trip-page .font-title,
+.driver-end-trip-page .font-body,
+.driver-end-trip-page .font-label,
+.driver-end-trip-page .font-headline,
+.driver-end-trip-page .font-title {
+  font-family: "Inter", sans-serif;
+}
+
+#root .driver-end-trip-page .text-headline-lg,
+.driver-end-trip-page .text-headline-lg {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+}
+
+.driver-end-trip-page .text-title-md {
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+.driver-end-trip-page .text-body-md {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.driver-end-trip-page .text-label-lg {
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+}
+
+.driver-end-trip-page .text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+
+/* Original inline styles from code.html */
+.driver-end-trip-page .material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
