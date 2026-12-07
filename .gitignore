@@ -5,3 +5,5 @@
 **/.env
 *.log
 "@ | Out-File -FilePath .gitignore -Encoding utf8
+.venv
+Backend/ETA_prediction/__pycache__/
