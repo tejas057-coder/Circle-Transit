@@ -7,3 +7,4 @@
 "@ | Out-File -FilePath .gitignore -Encoding utf8
 .venv
 Backend/ETA_prediction/__pycache__/
+Backend/ETA_prediction/test_metrics/__pycache__/
