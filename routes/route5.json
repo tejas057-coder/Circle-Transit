@@ -1,0 +1,281 @@
+{
+  "routeNumber": 5,
+  "routeName": "Route 5",
+  "stops": [
+    {
+      "sequence": 1,
+      "name": "Jhansi Rani square",
+      "latitude": 21.1414848,
+      "longitude": 79.0793786,
+      "distanceFromStartKm": 0,
+      "nextStop": "college of Agriculture Nagpur Library",
+      "distanceToNextKm": 1.1,
+      "address": "Jhansi Rani Square, Amravati Rd, Jhansi Rani Square, Sitabardi, Nagpur, Maharashtra 440001, India",
+      "reviewFlag": "partial_match"
+    },
+    {
+      "sequence": 2,
+      "name": "college of Agriculture Nagpur Library",
+      "latitude": 21.1387977,
+      "longitude": 79.072709,
+      "distanceFromStartKm": 1.1,
+      "nextStop": "Institute of Engineers",
+      "distanceToNextKm": 0.3999999999999999,
+      "address": "Univercity Library, Bus Stop, N Ambazari Rd, near Jain Mandir, Ramdaspeth, Nagpur, Maharashtra 440010, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 3,
+      "name": "Institute of Engineers",
+      "latitude": 21.138258,
+      "longitude": 79.06991599999999,
+      "distanceFromStartKm": 1.5,
+      "nextStop": "Dharampeth",
+      "distanceToNextKm": 0.7000000000000002,
+      "address": "Institution of Engineers, Gorepeth, Nagpur, Maharashtra 440010, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 4,
+      "name": "Dharampeth",
+      "latitude": 21.1397082,
+      "longitude": 79.0631071,
+      "distanceFromStartKm": 2.2,
+      "nextStop": "Shankar Nagar Square",
+      "distanceToNextKm": 0.5999999999999996,
+      "address": "Dharampeth, Nagpur, Maharashtra 440010, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 5,
+      "name": "Shankar Nagar Square",
+      "latitude": 21.136188,
+      "longitude": 79.061572,
+      "distanceFromStartKm": 2.8,
+      "nextStop": "LAD College",
+      "distanceToNextKm": 0.5,
+      "address": "Shankar NagarMetro Station, Shankar Nagar, East Shankar Nagar, Nagpur, Maharashtra 440010, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 6,
+      "name": "LAD College",
+      "latitude": 21.133508,
+      "longitude": 79.056127,
+      "distanceFromStartKm": 3.3,
+      "nextStop": "NIT Swimming Pool",
+      "distanceToNextKm": 0.5,
+      "address": "L.A.D. College, Shankar Nagar, Nagpur, Maharashtra 440010, India",
+      "reviewFlag": "partial_match"
+    },
+    {
+      "sequence": 7,
+      "name": "NIT Swimming Pool",
+      "latitude": 21.1299811,
+      "longitude": 79.04874199999999,
+      "distanceFromStartKm": 3.8,
+      "nextStop": "Ambazari T Point",
+      "distanceToNextKm": 0.20000000000000018,
+      "address": "Dharmapeth Science College, Near, N Ambazari Rd, Ambazari, Nagpur, Maharashtra 440010, India",
+      "reviewFlag": "partial_match"
+    },
+    {
+      "sequence": 8,
+      "name": "Ambazari T Point",
+      "latitude": 21.1306205,
+      "longitude": 79.0470724,
+      "distanceFromStartKm": 4,
+      "nextStop": "Dharampeth College",
+      "distanceToNextKm": 0.2999999999999998,
+      "address": "Ambazari T Point, N Ambazari Rd, Ambazari, Nagpur, Maharashtra 440033, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 9,
+      "name": "Dharampeth College",
+      "latitude": 21.128685,
+      "longitude": 79.045718,
+      "distanceFromStartKm": 4.3,
+      "nextStop": "Subhash Nagar",
+      "distanceToNextKm": 2.4300000000000006,
+      "address": "Dharampeth Clg Metro Station, Nagpur, Maharashtra 440033, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 10,
+      "name": "Subhash Nagar",
+      "latitude": 21.1179069,
+      "longitude": 79.04402429999999,
+      "distanceFromStartKm": 6.73,
+      "nextStop": "Hingna T Point",
+      "distanceToNextKm": 0.3699999999999992,
+      "address": "Subhash Nagar, Nagpur, Maharashtra, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 11,
+      "name": "Hingna T Point",
+      "latitude": 21.121489,
+      "longitude": 79.030338,
+      "distanceFromStartKm": 7.1,
+      "nextStop": "Yashoda Nagar",
+      "distanceToNextKm": 0.40000000000000036,
+      "address": "Hingna T Point, Takli Seem, Nagpur, Maharashtra 440036, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 12,
+      "name": "Yashoda Nagar",
+      "latitude": 21.1154931,
+      "longitude": 79.0238919,
+      "distanceFromStartKm": 7.5,
+      "nextStop": "Vasudev Nagar",
+      "distanceToNextKm": 0.34999999999999964,
+      "address": "Yashoda Nagar, Jaitala, Nagpur, Maharashtra 440036, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 13,
+      "name": "Vasudev Nagar",
+      "latitude": 21.118935,
+      "longitude": 79.0197,
+      "distanceFromStartKm": 7.85,
+      "nextStop": "Hingna Naka",
+      "distanceToNextKm": 0.25,
+      "address": "Vasudev Nagar, Rajendra Nagar, Nagpur, Maharashtra 440036, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 14,
+      "name": "Hingna Naka",
+      "latitude": 21.1174564,
+      "longitude": 79.0173568,
+      "distanceFromStartKm": 8.1,
+      "nextStop": "Balaji Nagar",
+      "distanceToNextKm": 0.20000000000000107,
+      "address": "Hingna Naka, Digdoh, Maharashtra, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 15,
+      "name": "Balaji Nagar",
+      "latitude": 21.115205,
+      "longitude": 79.011191,
+      "distanceFromStartKm": 8.3,
+      "nextStop": "Mahindra Colony",
+      "distanceToNextKm": 0.3999999999999986,
+      "address": "Balaji Nagar, Rameshwari, Nagpur, Maharashtra 440027, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 16,
+      "name": "Mahindra Colony",
+      "latitude": 21.1238852,
+      "longitude": 79.14661009999999,
+      "distanceFromStartKm": 8.7,
+      "nextStop": "Lokmanya Nagar",
+      "distanceToNextKm": 0.3000000000000007,
+      "address": "44FW+HJ5, Tarodi Rd, Bujurg, Nagpur, Maharashtra 440034, India",
+      "reviewFlag": "partial_match"
+    },
+    {
+      "sequence": 17,
+      "name": "Lokmanya Nagar",
+      "latitude": 21.1022308,
+      "longitude": 78.9952754,
+      "distanceFromStartKm": 9,
+      "nextStop": "IC Chowk",
+      "distanceToNextKm": 0.33999999999999986,
+      "address": "Lokmanya Nagar, Nagpur, Maharashtra, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 18,
+      "name": "IC Chowk",
+      "latitude": 21.1063362,
+      "longitude": 78.9987084,
+      "distanceFromStartKm": 9.34,
+      "nextStop": "Electronic Zone square",
+      "distanceToNextKm": 0.46000000000000085,
+      "address": "ic chowk, Plot no 20, Hingna Rd, Lokmanya Nagar, Nildoh ct, Nagpur, Maharashtra 441110, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 19,
+      "name": "Electronic Zone square",
+      "latitude": 21.1031026,
+      "longitude": 78.9911399,
+      "distanceFromStartKm": 9.8,
+      "nextStop": "Rajiv Nagar",
+      "distanceToNextKm": 0.3999999999999986,
+      "address": "ELECTRONIC ZONE SQUARE, 43, Hingna Rd, Gajanan Nagar, MIDC, Lokmanya Nagar, Nildoh ct, Maharashtra 441110, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 20,
+      "name": "Rajiv Nagar",
+      "latitude": 21.102123,
+      "longitude": 79.067928,
+      "distanceFromStartKm": 10.2,
+      "nextStop": "YCCE College",
+      "distanceToNextKm": 0.40000000000000036,
+      "address": "Rajiv Nagar, Jai Prakash Nagar, Somalwada, Nagpur, Maharashtra 440025, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 21,
+      "name": "YCCE College",
+      "latitude": 21.0951911,
+      "longitude": 78.9785723,
+      "distanceFromStartKm": 10.6,
+      "nextStop": "Wanadongri",
+      "distanceToNextKm": 0.5999999999999996,
+      "address": "Hingna Rd, Wanadongri ct, Wanadongri, Nagpur, Maharashtra 441110, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 22,
+      "name": "Wanadongri",
+      "latitude": 21.0986834,
+      "longitude": 78.98413049999999,
+      "distanceFromStartKm": 11.2,
+      "nextStop": "Mahajan Wadi",
+      "distanceToNextKm": 0.3000000000000007,
+      "address": "Wanadongri, Nildoh, Wanadongri, Maharashtra 441110, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 23,
+      "name": "Mahajan Wadi",
+      "latitude": 21.0883143,
+      "longitude": 78.9746767,
+      "distanceFromStartKm": 11.5,
+      "nextStop": "Hingna Raipur",
+      "distanceToNextKm": 1,
+      "address": "Mahajanwadi, Wanadongri ct, Wanadongri, Maharashtra 441110, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 24,
+      "name": "Hingna Raipur",
+      "latitude": 21.0776405,
+      "longitude": 78.96771079999999,
+      "distanceFromStartKm": 12.5,
+      "nextStop": "Hingna Gaon",
+      "distanceToNextKm": 0.3000000000000007,
+      "address": "Raipur, Maharashtra 441110, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 25,
+      "name": "Hingna Gaon",
+      "latitude": 21.0735488,
+      "longitude": 78.9613486,
+      "distanceFromStartKm": 12.8,
+      "nextStop": null,
+      "distanceToNextKm": null,
+      "address": "Hingna, Maharashtra 441110, India",
+      "reviewFlag": "partial_match"
+    }
+  ]
+}
