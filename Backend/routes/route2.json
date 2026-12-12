@@ -1,0 +1,204 @@
+{
+  "routeNumber": 2,
+  "routeName": "Route 2",
+  "stops": [
+    {
+      "sequence": 1,
+      "name": "Liberty Square",
+      "latitude": 21.1481835,
+      "longitude": 79.0937853,
+      "distanceFromStartKm": 0,
+      "nextStop": "LJC Chowk",
+      "distanceToNextKm": 0.65,
+      "address": "Shop No.112, Servey No.101, Sheet No. 199, Empress City Mall, Mauza, Near Gandhi Sagar Lake, Cotton Market, Empress City, Nagpur, Maharashtra 440018, India",
+      "reviewFlag": "partial_match"
+    },
+    {
+      "sequence": 2,
+      "name": "Gaddigodam Square",
+      "latitude": 21.161484,
+      "longitude": 79.08697,
+      "distanceFromStartKm": 0.65,
+      "nextStop": "Gurudwara Kamptee Rd",
+      "distanceToNextKm": 0.9500000000000001,
+      "address": "Gaddigodam Square Metro Station, Gaddigodam Chowk, Mohan Nagar, Nagpur, Maharashtra 440001, India",
+      "reviewFlag": "partial_match"
+    },
+    {
+      "sequence": 3,
+      "name": "Gurudwara Kamptee Rd",
+      "latitude": 21.165343,
+      "longitude": 79.08897,
+      "distanceFromStartKm": 1.6,
+      "nextStop": "Kadvi Chowk",
+      "distanceToNextKm": 0.19999999999999996,
+      "address": "Kamptee Rd & Gurudwara Rd, Bank Colony, Nagpur, Maharashtra 440026, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 4,
+      "name": "Kadvi Chowk",
+      "latitude": 21.1679191,
+      "longitude": 79.0908953,
+      "distanceFromStartKm": 1.8,
+      "nextStop": "Bezonbagh",
+      "distanceToNextKm": 0.7,
+      "address": "Kadbi Chowk, Nagpur, Maharashtra 440014, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 5,
+      "name": "Bezonbagh",
+      "latitude": 21.1741515,
+      "longitude": 79.09486629999999,
+      "distanceFromStartKm": 2.5,
+      "nextStop": "10 No. Puliya, Lashkari bagh",
+      "distanceToNextKm": 0.08999999999999986,
+      "address": "Bezonbagh, Nagpur, Maharashtra 440014, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 6,
+      "name": "10 No. Puliya, Lashkari bagh",
+      "latitude": 21.1693691,
+      "longitude": 79.0972615,
+      "distanceFromStartKm": 2.59,
+      "nextStop": "Indora Chowk",
+      "distanceToNextKm": 0.020000000000000018,
+      "address": "10 No Puliya, 495, Lashkari Bagh Rd, Lashkari Bagh, Nagpur, Maharashtra 440017, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 7,
+      "name": "Indora Chowk",
+      "latitude": 21.1712956,
+      "longitude": 79.09760179999999,
+      "distanceFromStartKm": 2.61,
+      "nextStop": "Lal Gudam chowk",
+      "distanceToNextKm": 1.0900000000000003,
+      "address": "Near Indora Chowk, Nagpur, Maharashtra, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 8,
+      "name": "Lal Gudam chowk",
+      "latitude": 21.1775009,
+      "longitude": 79.1061167,
+      "distanceFromStartKm": 3.7,
+      "nextStop": "Teka Naka",
+      "distanceToNextKm": 0.2999999999999998,
+      "address": "54G4+WCR Lal gudam chowk, Kamptee Rd, Vaishali Nagar, Teka Naka, Nagpur, Maharashtra 440026, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 9,
+      "name": "Teka Naka",
+      "latitude": 21.1769732,
+      "longitude": 79.1071584,
+      "distanceFromStartKm": 4,
+      "nextStop": "Automotive square",
+      "distanceToNextKm": 1.5999999999999996,
+      "address": "Teka Naka, Nagpur, Maharashtra, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 10,
+      "name": "Automotive square",
+      "latitude": 21.185865,
+      "longitude": 79.119528,
+      "distanceFromStartKm": 5.6,
+      "nextStop": "Pili Nadi",
+      "distanceToNextKm": 1,
+      "address": "Automotive Square Metro Station, Dixit Nagar, Nagpur, Maharashtra 440026, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 11,
+      "name": "Pili Nadi",
+      "latitude": 21.18788,
+      "longitude": 79.1365083,
+      "distanceFromStartKm": 6.6,
+      "nextStop": "Uppalwadi",
+      "distanceToNextKm": 0.5,
+      "address": "Pili Nadi, Nagpur, Maharashtra, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 12,
+      "name": "Uppalwadi",
+      "latitude": 21.193478,
+      "longitude": 79.130259,
+      "distanceFromStartKm": 7.1,
+      "nextStop": "Khasala Naka No.2",
+      "distanceToNextKm": 0.8000000000000007,
+      "address": "Uppalwadi, Pili Nadi, Nagpur, Maharashtra 440026, India",
+      "reviewFlag": "partial_match"
+    },
+    {
+      "sequence": 13,
+      "name": "Khasala Naka No.2",
+      "latitude": 21.1971085,
+      "longitude": 79.134948,
+      "distanceFromStartKm": 7.9,
+      "nextStop": "Bhilgaon",
+      "distanceToNextKm": 0.40000000000000036,
+      "address": "Naka No. 2 Bus Stop, Khasala, Bhilgaon, Nagpur, Bhilgaon, Maharashtra 440029, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 14,
+      "name": "Bhilgaon",
+      "latitude": 21.1955189,
+      "longitude": 79.14370009999999,
+      "distanceFromStartKm": 8.3,
+      "nextStop": "Naglok",
+      "distanceToNextKm": 0.09999999999999964,
+      "address": "Bhilgaon, Nagpur, Maharashtra, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 15,
+      "name": "Naglok",
+      "latitude": 21.1986836,
+      "longitude": 79.1432825,
+      "distanceFromStartKm": 8.4,
+      "nextStop": "Suman Vihar Bhilgaon",
+      "distanceToNextKm": 0.9000000000000004,
+      "address": "642V+5CX, Kamptee Rd, near Akashwani Tower, Bhilgaon, Maharashtra 440029, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 16,
+      "name": "Suman Vihar Bhilgaon",
+      "latitude": 21.2047568,
+      "longitude": 79.1444465,
+      "distanceFromStartKm": 9.3,
+      "nextStop": "Kapilansh Chowk",
+      "distanceToNextKm": 0.3999999999999986,
+      "address": "Suman Vihar, Bhilgaon, Maharashtra 440029, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 17,
+      "name": "Kapilansh Chowk",
+      "latitude": 21.205922,
+      "longitude": 79.14932,
+      "distanceFromStartKm": 9.7,
+      "nextStop": "Khairy Village",
+      "distanceToNextKm": 1.6000000000000014,
+      "address": "Chowk, 19, Sai Mandir Rd, 1st Bus Stop, Dattatray Nagar, Ayodhya nagar, Nagpur, Maharashtra 440024, India",
+      "reviewFlag": "partial_match"
+    },
+    {
+      "sequence": 18,
+      "name": "Khairy Village",
+      "latitude": 21.216577,
+      "longitude": 79.153795,
+      "distanceFromStartKm": 11.3,
+      "nextStop": null,
+      "distanceToNextKm": null,
+      "address": "Khairy, Maharashtra, India",
+      "reviewFlag": null
+    }
+  ]
+}

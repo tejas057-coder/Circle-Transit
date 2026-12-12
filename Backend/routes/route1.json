@@ -1,0 +1,182 @@
+{
+  "routeNumber": 1,
+  "routeName": "Route 1",
+  "stops": [
+    {
+      "sequence": 1,
+      "name": "Koradi Naka",
+      "latitude": 21.2074849,
+      "longitude": 79.0731558,
+      "distanceFromStartKm": 0,
+      "nextStop": "Wax Cooler Chowk",
+      "distanceToNextKm": 1.736,
+      "address": "Koradi Naka, Shambhu Nagar, Nagpur, Maharashtra 441111, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 2,
+      "name": "Wax Cooler Chowk",
+      "latitude": 21.1989993,
+      "longitude": 79.07854189999999,
+      "distanceFromStartKm": 1.736,
+      "nextStop": "Baba Farid Nagar",
+      "distanceToNextKm": 0.8720000000000001,
+      "address": "Wax Cooler Chowk, Shambhu Nagar, Nagpur, Maharashtra 440030",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 3,
+      "name": "Baba Farid Nagar",
+      "latitude": 21.1943275,
+      "longitude": 79.078516,
+      "distanceFromStartKm": 2.608,
+      "nextStop": "Faras bus stop",
+      "distanceToNextKm": 0.22100000000000009,
+      "address": "Baba Farid Nagar, Zingabai Takli, Nagpur, Maharashtra 440030, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 4,
+      "name": "Faras bus stop",
+      "latitude": 21.19188,
+      "longitude": 79.07834059999999,
+      "distanceFromStartKm": 2.829,
+      "nextStop": "Mankapur Ring Road",
+      "distanceToNextKm": 0.23899999999999988,
+      "address": "9, Godhani Road, Zingabai Takli, Nagpur, Maharashtra 440030, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 5,
+      "name": "Mankapur Ring Road",
+      "latitude": 21.1877222,
+      "longitude": 79.079059,
+      "distanceFromStartKm": 3.068,
+      "nextStop": "Indoor Stadium Mankapur",
+      "distanceToNextKm": 1.262,
+      "address": "Mankapur Ring Rd, Nagpur, Maharashtra, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 6,
+      "name": "Indoor Stadium Mankapur",
+      "latitude": 21.187724,
+      "longitude": 79.079488,
+      "distanceFromStartKm": 4.33,
+      "nextStop": "Nelson Square",
+      "distanceToNextKm": 0.07000000000000028,
+      "address": "Indoor Stadium Mankapur, New Mankapur, Nagpur, Maharashtra 440030, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 7,
+      "name": "Nelson Square",
+      "latitude": 21.176539,
+      "longitude": 79.079723,
+      "distanceFromStartKm": 4.4,
+      "nextStop": "Pagal Khana Square",
+      "distanceToNextKm": 0.040000000000000036,
+      "address": "Nelson Square, Police Line Takli, Nagpur, Maharashtra 440030, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 8,
+      "name": "Pagal Khana Square",
+      "latitude": 21.1746838,
+      "longitude": 79.07935619999999,
+      "distanceFromStartKm": 4.44,
+      "nextStop": "Chhaoni Chowk",
+      "distanceToNextKm": 0.6599999999999993,
+      "address": "Pagal Khana Square, Chitnavis Nagar, Byramji Town, Nagpur, Maharashtra 440013, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 9,
+      "name": "Chhaoni Chowk",
+      "latitude": 21.1695216,
+      "longitude": 79.079349,
+      "distanceFromStartKm": 5.1,
+      "nextStop": "Anjuman college",
+      "distanceToNextKm": 0.3100000000000005,
+      "address": "Chhaoni Chowk Bus Stop, Koradi Rd, Near Chhaoni Masjid, Rajnagar, Nagpur, Maharashtra 440013, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 10,
+      "name": "Anjuman college",
+      "latitude": 21.1651333,
+      "longitude": 79.0808737,
+      "distanceFromStartKm": 5.41,
+      "nextStop": "Moti Mahal",
+      "distanceToNextKm": 0.79,
+      "address": "538J+385, Mangalwari Bazar Rd, Sadar, Nagpur, Maharashtra 440001, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 11,
+      "name": "Moti Mahal",
+      "latitude": 21.1458004,
+      "longitude": 79.0881546,
+      "distanceFromStartKm": 6.2,
+      "nextStop": "Liberty Chowk",
+      "distanceToNextKm": 0.39999999999999947,
+      "address": "Nagpur, Maharashtra, India",
+      "reviewFlag": "partial_match"
+    },
+    {
+      "sequence": 12,
+      "name": "Liberty Chowk",
+      "latitude": 21.1586318,
+      "longitude": 79.07951059999999,
+      "distanceFromStartKm": 6.6,
+      "nextStop": "Kasturchand Park",
+      "distanceToNextKm": 0.20000000000000018,
+      "address": "Liberty Chowk, Nagpur, Maharashtra 440001, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 13,
+      "name": "Kasturchand Park",
+      "latitude": 21.1538632,
+      "longitude": 79.0825114,
+      "distanceFromStartKm": 6.8,
+      "nextStop": "RBI Square",
+      "distanceToNextKm": 0.10000000000000053,
+      "address": "Kasturchand Park, 44, Kingsway Rd, near Kasturchand Park, Mohan Nagar, Nagpur, Maharashtra 440001, India",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 14,
+      "name": "RBI Square",
+      "latitude": 21.1529915,
+      "longitude": 79.080759,
+      "distanceFromStartKm": 6.9,
+      "nextStop": "Zero Mile Square",
+      "distanceToNextKm": 0.2999999999999998,
+      "address": "RBI Square, Civil Lines, Nagpur, Maharashtra 440001, India",
+      "reviewFlag": "partial_match"
+    },
+    {
+      "sequence": 15,
+      "name": "Zero Mile Square",
+      "latitude": 21.1496147,
+      "longitude": 79.0807633,
+      "distanceFromStartKm": 7.2,
+      "nextStop": "Morris College T Point",
+      "distanceToNextKm": 0.09999999999999964,
+      "address": "Zero Mile Square, Civil Lines, Nagpur, Maharashtra 440001",
+      "reviewFlag": null
+    },
+    {
+      "sequence": 16,
+      "name": "Morris College T Point",
+      "latitude": 21.1469776,
+      "longitude": 79.08150959999999,
+      "distanceFromStartKm": 7.3,
+      "nextStop": null,
+      "distanceToNextKm": null,
+      "address": "Morris College T Point, Sitabuldi, Nagpur, Maharashtra 440012, India",
+      "reviewFlag": "partial_match"
+    }
+  ]
+}
